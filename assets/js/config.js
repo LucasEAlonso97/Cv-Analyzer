@@ -10,9 +10,9 @@
  * (Account → Security) limitá los dominios permitidos a tu GitHub Pages.
  */
 export const EMAILJS_CONFIG = {
-    publicKey: '',   // Account → General → Public Key
-    serviceId: '',   // Email Services → Service ID
-    templateId: ''   // Email Templates → Template ID
+    publicKey: 'L6jCTdUGjxO5pXoEX',   // Account → General → Public Key
+    serviceId: 'service_6e9z0lp',   // Email Services → Service ID
+    templateId: 'template_2ijn2xt'   // Email Templates → Template ID
 };
 
 export const isEmailEnabled = () =>
