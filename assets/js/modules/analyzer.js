@@ -157,7 +157,7 @@ export function buildTips(res) {
 function dedupe(list) {
     const seen = new Set();
     return list.filter(t => {
-        const k = normalizeText(t);
+        const k = normalizeText(t).replace(/js$/, ''); // React y React.js cuentan como uno
         if (seen.has(k)) return false;
         seen.add(k);
         return true;
