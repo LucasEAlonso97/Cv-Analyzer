@@ -29,7 +29,7 @@
         <section class="hero container">
             <p class="pill"><span class="dot" aria-hidden="true"></span>Tu CV no sale de tu navegador</p>
             <h1>¿Tu CV pasa el <span class="accent">filtro ATS</span>?</h1>
-            <p class="lead">Elegí el puesto, subí tu CV en PDF o Word y en segundos ves qué palabras clave encuentran los sistemas de selección, cuáles te faltan y qué mejorar.</p>
+            <p class="lead">Elegí el puesto, subí tu CV en PDF o Word y en segundos ves qué requisitos del puesto cubrís, cuáles te faltan y qué mejorar para pasar los filtros de selección.</p>
         </section>
 
         <section class="container">
@@ -96,14 +96,24 @@
 
                 <div class="bars" id="scoreBreakdown"></div>
 
-                <div class="kw-grid">
+                <div class="req-block">
+                    <div class="req-head">
+                        <h3 class="section-title">Requisitos del puesto</h3>
+                        <p class="muted small" id="reqSummary"></p>
+                    </div>
+                    <p class="muted small req-explain">Cada requisito se cumple con cualquiera de sus opciones: si sabés React, no hace falta que también pongas Angular o Vue.</p>
+                    <ul class="req-list" id="reqList"></ul>
+                </div>
+
+                <div class="two-col">
                     <div>
-                        <h3 class="kw-title">Palabras clave encontradas <span class="count" id="foundCount">0</span></h3>
-                        <div class="chips" id="foundChips"></div>
+                        <h3 class="section-title">Estructura para ATS</h3>
+                        <ul class="check-list" id="formatList"></ul>
                     </div>
                     <div>
-                        <h3 class="kw-title">Te faltan <span class="count" id="missingCount">0</span></h3>
-                        <div class="chips" id="missingChips"></div>
+                        <h3 class="section-title">Habilidades blandas <span class="count" id="softCount">0</span></h3>
+                        <div class="chips" id="softChips"></div>
+                        <p class="muted small soft-note">No suman al puntaje, pero los reclutadores las buscan.</p>
                     </div>
                 </div>
 
@@ -142,12 +152,12 @@
                 <div class="how-item">
                     <span class="how-num">02</span>
                     <h3>Lo compara con el puesto</h3>
-                    <p>Busca las habilidades técnicas y blandas más pedidas para el rol que elegiste, como lo hace un sistema ATS.</p>
+                    <p>Revisa los requisitos del rol agrupados: con que sepas una de las opciones (React, Angular o Vue, por ejemplo), el requisito se cumple.</p>
                 </div>
                 <div class="how-item">
                     <span class="how-num">03</span>
                     <h3>Te dice qué ajustar</h3>
-                    <p>Ves tu puntaje, qué palabras clave tenés, cuáles te faltan y consejos concretos para mejorarlo.</p>
+                    <p>Ves tu puntaje, qué requisitos cumplís, si la estructura es legible para un ATS y consejos concretos.</p>
                 </div>
             </div>
         </section>

@@ -1,16 +1,11 @@
-import { KEYWORD_DICTIONARIES, SOFT_SKILLS } from './modules/dictionary.js';
+import { analyze, buildTips } from './modules/analyzer.js';
 import { canSendEmail, sendReport } from './modules/email.js';
-import { formatDate, normalizeText, getScoreColor, escapeHtml, containsKeyword, isValidEmail } from './utils.js';
+import { formatDate, getScoreColor, escapeHtml, isValidEmail } from './utils.js';
 
 // 1. CONFIGURACIÓN
 const FECHA_LIMITE = new Date('2030-01-01');
-const CONTENT_WEIGHT = 0.7;
-const FORMAT_WEIGHT = 0.3;
 const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-
-const AI_TERMS = ['IA', 'AI', 'Inteligencia Artificial', 'Artificial Intelligence', 'LLM', 'LLMs', 'Machine Learning', 'ChatGPT', 'Copilot', 'Claude', 'Cursor', 'Prompt Engineering'];
-const CLOUD_TERMS = ['AWS', 'Azure', 'GCP', 'Google Cloud', 'Docker', 'Kubernetes', 'Serverless', 'Terraform', 'Vercel'];
 
 const $ = (id) => document.getElementById(id);
 
@@ -110,28 +105,8 @@ function readFile(file) {
 
 // 4. PROCESAMIENTO
 function processAnalysis(text, positionKey, positionName) {
-    const cleanText = normalizeText(text);
-    const keywords = KEYWORD_DICTIONARIES[positionKey] || [];
-
-    const found = keywords.filter(kw => containsKeyword(cleanText, kw));
-    const missing = keywords.filter(kw => !found.includes(kw));
-    const contentScore = keywords.length ? (found.length / keywords.length) * 100 : 0;
-
-    const foundSoft = SOFT_SKILLS.filter(ss => containsKeyword(cleanText, ss));
-    const softScore = SOFT_SKILLS.length ? (foundSoft.length / SOFT_SKILLS.length) * 100 : 0;
-
-    const formatScore = text.length > 800 ? 90 : (text.length > 400 ? 60 : 30);
-    const finalScore = Math.round((contentScore * CONTENT_WEIGHT) + (formatScore * FORMAT_WEIGHT));
-
-    const mentionsAI = AI_TERMS.some(t => containsKeyword(cleanText, t));
-    const mentionsCloud = CLOUD_TERMS.some(t => containsKeyword(cleanText, t));
-
-    const analysis = {
-        positionKey, positionName, finalScore, contentScore, formatScore, softScore,
-        found, missing, foundSoft
-    };
-    analysis.tips = buildTips(analysis, { mentionsAI, mentionsCloud });
-
+    const analysis = { ...analyze(text, positionKey), positionName };
+    analysis.tips = buildTips(analysis);
     saveHistory(analysis);
     return analysis;
 }
@@ -144,60 +119,6 @@ function saveHistory({ positionKey, finalScore }) {
     } catch (e) {
         // Sin acceso a localStorage (modo privado, por ejemplo): no es crítico.
     }
-}
-
-function buildTips(res, { mentionsAI, mentionsCloud }) {
-    const tips = [];
-
-    if (res.finalScore < 60 && res.missing.length) {
-        tips.push({
-            type: 'warn',
-            title: 'Sumá palabras clave del puesto',
-            text: `Los ATS buscan términos explícitos. No encontramos: ${res.missing.slice(0, 3).join(', ')}. Si los manejás, nombralos tal cual en tu experiencia o en tu stack.`
-        });
-    }
-
-    if (!mentionsAI) {
-        tips.push({
-            type: 'info',
-            title: 'Mostrá cómo usás IA',
-            text: 'Aunque tu rol no sea de datos, contá qué herramientas de IA usás y para qué: revisar código, generar tests, documentar.'
-        });
-    }
-
-    if (!mentionsCloud) {
-        tips.push({
-            type: 'info',
-            title: 'Nombrá tu experiencia cloud',
-            text: 'No encontramos AWS, Azure, GCP ni contenedores. Si deployaste algo, mencioná dónde y con qué herramientas.'
-        });
-    }
-
-    if (res.foundSoft.length < 3) {
-        tips.push({
-            type: 'info',
-            title: 'Contá cómo trabajás con otros',
-            text: 'Detectamos pocas habilidades blandas. Sumá ejemplos concretos de comunicación, trabajo en equipo o resolución de problemas.'
-        });
-    }
-
-    if (res.formatScore < 90) {
-        tips.push({
-            type: 'warn',
-            title: 'Desarrollá un poco más',
-            text: 'Tu CV tiene poco texto legible. Describí logros con números y el stack de cada experiencia.'
-        });
-    }
-
-    if (!tips.length || res.finalScore >= 75) {
-        tips.unshift({
-            type: 'ok',
-            title: 'Buen nivel de compatibilidad',
-            text: 'Tu CV cubre buena parte de lo que se pide para este puesto. Ajustá cada postulación con las palabras exactas del aviso.'
-        });
-    }
-
-    return tips;
 }
 
 // 5. EXTRACCIÓN DE TEXTO
@@ -263,7 +184,7 @@ function hideError() {
 
 function summaryFor(score) {
     if (score >= 75) return 'Tu CV tiene buenas chances de pasar el primer filtro para este puesto.';
-    if (score >= 50) return 'Vas bien, pero hay palabras clave importantes que no aparecen.';
+    if (score >= 50) return 'Vas bien, pero falta algún requisito importante o mejorar la estructura.';
     return 'Es probable que un ATS lo descarte. Mirá abajo qué sumar.';
 }
 
@@ -280,10 +201,11 @@ function displayResults(res) {
     $('scoreTitle').textContent = res.finalScore >= 75 ? 'Alta compatibilidad' : res.finalScore >= 50 ? 'Compatibilidad media' : 'Compatibilidad baja';
     $('scoreSummary').textContent = summaryFor(res.finalScore);
 
+    const metWeight = res.met.reduce((sum, r) => sum + r.weight, 0);
+    const totalWeight = res.requirements.reduce((sum, r) => sum + r.weight, 0);
     const bars = [
-        { label: 'Palabras clave del puesto', value: Math.round(res.contentScore), note: `${res.found.length} de ${res.found.length + res.missing.length} encontradas · pesa 70%` },
-        { label: 'Extensión y legibilidad', value: res.formatScore, note: 'Cuánto texto pudo leer el sistema · pesa 30%' },
-        { label: 'Habilidades blandas', value: Math.round(res.softScore), note: `${res.foundSoft.length} detectadas · no suma al puntaje, pero los reclutadores las buscan` }
+        { label: 'Requisitos del puesto', value: res.skillsScore, note: `${res.met.length} de ${res.requirements.length} cumplidos · los clave pesan más · 75% del puntaje` },
+        { label: 'Estructura para ATS', value: res.formatScore, note: 'Contacto, secciones, fechas y extensión · 25% del puntaje' }
     ];
     $('scoreBreakdown').innerHTML = bars.map(b => `
         <div class="bar-row">
@@ -292,14 +214,28 @@ function displayResults(res) {
             <span class="bar-note">${escapeHtml(b.note)}</span>
         </div>`).join('');
 
-    $('foundCount').textContent = res.found.length;
-    $('missingCount').textContent = res.missing.length;
-    $('foundChips').innerHTML = res.found.length
-        ? res.found.map(k => `<span class="chip chip-found">${escapeHtml(k)}</span>`).join('')
-        : '<span class="chip-empty">Ninguna todavía.</span>';
-    $('missingChips').innerHTML = res.missing.length
-        ? res.missing.map(k => `<span class="chip chip-missing">${escapeHtml(k)}</span>`).join('')
-        : '<span class="chip-empty">¡No te falta ninguna!</span>';
+    $('reqSummary').textContent = `${res.met.length} de ${res.requirements.length} cumplidos (${metWeight} de ${totalWeight} puntos)`;
+    const ordered = [...res.requirements].sort((a, b) => (a.met - b.met) || (b.weight - a.weight));
+    $('reqList').innerHTML = ordered.map(r => `
+        <li class="req ${r.met ? 'is-met' : 'is-missing'}">
+            <span class="req-icon" aria-hidden="true">${r.met ? '✓' : '–'}</span>
+            <span class="req-name">${escapeHtml(r.name)}<span class="sr-only">${r.met ? ': cumplido' : ': falta'}</span></span>
+            <span class="level level-${r.weight}">${escapeHtml(r.level)}</span>
+            <span class="req-detail">${r.met
+                ? `Encontrado: <strong>${r.matched.slice(0, 4).map(escapeHtml).join(', ')}</strong>`
+                : `Podés sumar cualquiera de: ${r.suggestions.map(escapeHtml).join(', ')}`}</span>
+        </li>`).join('');
+
+    $('formatList').innerHTML = res.format.checks.map(c => {
+        const state = c.ok ? 'ok' : c.partial ? 'half' : 'no';
+        const icon = c.ok ? '✓' : c.partial ? '~' : '✗';
+        return `<li class="${state}"><span class="ci" aria-hidden="true">${icon}</span>${escapeHtml(c.name)}</li>`;
+    }).join('');
+
+    $('softCount').textContent = res.softSkills.length;
+    $('softChips').innerHTML = res.softSkills.length
+        ? res.softSkills.map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('')
+        : '<span class="chip-empty">No detectamos ninguna escrita.</span>';
 
     $('dynamicTips').innerHTML = res.tips.map(t => `
         <div class="tip tip-${t.type}">

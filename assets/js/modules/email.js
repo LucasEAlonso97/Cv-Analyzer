@@ -17,12 +17,11 @@ export const buildEmailParams = (email, analysis) => ({
     to_email: email,
     position: analysis.positionName,
     score: `${analysis.finalScore}%`,
-    content_score: `${Math.round(analysis.contentScore)}%`,
+    skills_score: `${analysis.skillsScore}%`,
     format_score: `${analysis.formatScore}%`,
-    soft_score: `${Math.round(analysis.softScore)}%`,
-    found_keywords: analysis.found.join(', ') || 'Ninguna',
-    missing_keywords: analysis.missing.join(', ') || 'Ninguna',
-    found_soft: analysis.foundSoft.join(', ') || 'Ninguna',
+    met_requirements: analysis.met.map(r => `${r.name} (${r.matched.slice(0, 3).join(', ')})`).join('\n') || 'Ninguno',
+    missing_requirements: analysis.missing.map(r => `${r.name} [${r.level}]: ${r.suggestions.join(', ')}`).join('\n') || 'Ninguno',
+    soft_skills: analysis.softSkills.join(', ') || 'Ninguna',
     tips: analysis.tips.map(t => `• ${t.title}: ${t.text}`).join('\n')
 });
 

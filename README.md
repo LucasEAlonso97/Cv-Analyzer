@@ -7,18 +7,21 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 ## Características
 
 - **Privado por diseño:** el CV se lee en el navegador con PDF.js y Mammoth. El archivo no se sube a ningún servidor.
+- **Requisitos agrupados, no listas de palabras:** cada puesto tiene requisitos como "Framework frontend" o "Bases de datos". Se cumplen con cualquiera de sus opciones: si el CV dice React, no hace falta que también diga Angular o Vue.
+- **Requisitos con peso:** clave (3), importante (2) y suma (1). Faltar un requisito clave baja más el puntaje.
+- **Español e inglés:** reconoce sinónimos en los dos idiomas ("pruebas unitarias" y "unit tests", "trabajo en equipo" y "teamwork").
+- **Búsqueda por palabra completa:** "Java" no coincide con "JavaScript", y C#, C++ y .NET se reconocen bien.
+- **Estructura para ATS:** revisa contacto, links, secciones, fechas y extensión.
 - **10 perfiles:** Full-Stack, Frontend, Backend, Data, Cloud, MLOps, QA Automation, QA Manual, Ciberseguridad y Product Manager.
-- **Búsqueda por palabra completa:** "Java" no coincide con "JavaScript", y "Accesibilidad (A11y)" coincide con cualquiera de sus variantes.
-- **Resultados claros:** puntaje con su desglose, palabras clave encontradas y faltantes, y consejos según lo que falta.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
-- **Responsive y accesible:** funciona en celular, con arrastrar y soltar, y respeta "reducir movimiento".
+- **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.
 
 ## Cómo se calcula el puntaje
 
 | Componente | Peso | Qué mide |
 |---|---|---|
-| Palabras clave del puesto | 70% | Cuántas habilidades técnicas del perfil aparecen en el CV |
-| Extensión y legibilidad | 30% | Cuánto texto pudo extraerse del archivo |
+| Requisitos del puesto | 75% | Peso de los requisitos cumplidos sobre el total (clave = 3, importante = 2, suma = 1) |
+| Estructura para ATS | 25% | Email, links, secciones de experiencia, educación y habilidades, fechas y extensión |
 | Habilidades blandas | — | Se muestran como referencia, no suman al puntaje |
 
 ## Tecnologías
@@ -37,10 +40,13 @@ assets/
   js/
     main.js              # flujo principal, lectura de archivos y renderizado
     config.js            # configuración de EmailJS
-    utils.js             # normalización, búsqueda de palabras clave, helpers
+    utils.js             # normalización de texto y helpers
     modules/
-      dictionary.js      # palabras clave por perfil y habilidades blandas
+      analyzer.js        # lógica del análisis (sin DOM)
+      dictionary.js      # requisitos por perfil y habilidades blandas
       email.js           # envío del informe con EmailJS
+tests/
+  analyzer.test.mjs      # npm test
 ```
 
 ## Uso local
@@ -49,6 +55,7 @@ assets/
 git clone https://github.com/LucasEAlonso97/Cv-Analyzer.git
 cd Cv-Analyzer
 npx serve .   # o cualquier servidor estático
+npm test      # corre los tests del análisis (Node 18+)
 ```
 
 Hace falta un servidor (no alcanza con abrir el archivo) porque el código usa ES Modules.
@@ -69,13 +76,16 @@ La sección "Recibí el informe por email" aparece solo cuando `assets/js/config
      Este es el resultado del análisis de tu CV para el puesto de {{position}}.
 
      Puntaje general: {{score}}
-     · Palabras clave del puesto: {{content_score}}
-     · Extensión y legibilidad: {{format_score}}
-     · Habilidades blandas: {{soft_score}}
+     · Requisitos del puesto: {{skills_score}}
+     · Estructura para ATS: {{format_score}}
 
-     Palabras clave encontradas: {{found_keywords}}
-     Palabras clave que faltan: {{missing_keywords}}
-     Habilidades blandas detectadas: {{found_soft}}
+     Requisitos que cumplís:
+     {{met_requirements}}
+
+     Requisitos que faltan:
+     {{missing_requirements}}
+
+     Habilidades blandas detectadas: {{soft_skills}}
 
      Qué mejorar:
      {{tips}}

@@ -25,10 +25,16 @@ export const formatDate = (date) => {
  */
 export const normalizeText = (text) => {
     if (!text) return "";
-    return text.toLowerCase()
-               .normalize("NFD") // Separa los acentos de las letras
-               .replace(/[\u0300-\u036f]/g, "") // Borra los acentos
-               .replace(/[^a-z0-9\s]/g, ""); // Borra todo lo que no sea letra o número
+    return String(text).toLowerCase()
+               .replace(/c\+\+/g, " cplusplus ")   // C++ -> cplusplus
+               .replace(/c#/g, " csharp ")            // C# -> csharp
+               .replace(/(^|\s)\.net\b/g, " dotnet ") // .NET -> dotnet
+               .replace(/asp\.net/g, " aspnet ")
+               .normalize("NFD")                       // Separa los acentos de las letras
+               .replace(/[\u0300-\u036f]/g, "")         // Borra los acentos
+               .replace(/[^a-z0-9\s]/g, "")             // Borra todo lo que no sea letra, número o espacio
+               .replace(/\s+/g, " ")
+               .trim();
 };
 
 /**
@@ -85,30 +91,3 @@ export const escapeHtml = (value) => String(value)
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-
-/**
- * 8. VARIANTES DE UNA PALABRA CLAVE
- * "Accesibilidad (A11y)" -> ["accesibilidad a11y", "accesibilidad", "a11y"]
- * "ETL/ELT" -> ["etlelt", "etl", "elt"]
- */
-export const keywordVariants = (keyword) => {
-    const variants = new Set([normalizeText(keyword)]);
-    const paren = keyword.match(/^(.*?)\s*\((.*)\)\s*$/);
-    const pieces = paren ? [paren[1], ...paren[2].split('/')] : keyword.split('/');
-    if (paren || pieces.length > 1) {
-        pieces.forEach(p => variants.add(normalizeText(p)));
-    }
-    return [...variants]
-        .map(v => v.replace(/\s+/g, ' ').trim())
-        .filter(v => v.length >= 2);
-};
-
-/**
- * 9. BÚSQUEDA POR PALABRA COMPLETA
- * Evita falsos positivos: "Java" ya no coincide con "JavaScript".
- * Recibe el texto ya normalizado.
- */
-export const containsKeyword = (normalizedText, keyword) => {
-    const haystack = ` ${normalizedText.replace(/\s+/g, ' ')} `;
-    return keywordVariants(keyword).some(v => haystack.includes(` ${v} `));
-};
