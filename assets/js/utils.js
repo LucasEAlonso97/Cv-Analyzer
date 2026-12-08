@@ -45,9 +45,9 @@ export const isValidEmail = (email) => {
  * Devuelve el color hexadecimal según el score obtenido.
  */
 export const getScoreColor = (score) => {
-    if (score >= 75) return '#4cd137'; // Verde (Success)
-    if (score >= 50) return '#f39c12'; // Naranja (Warning)
-    return '#e74c3c'; // Rojo (Error)
+    if (score >= 75) return '#15803D'; // Verde
+    if (score >= 50) return '#B45309'; // Ámbar
+    return '#B91C1C'; // Rojo
 };
 
 /**
@@ -73,4 +73,42 @@ export const showStatusMessage = (elementId, message, type = 'success') => {
     setTimeout(() => {
         container.style.display = 'none';
     }, 4000);
+};
+
+/**
+ * 7. ESCAPAR HTML
+ * Evita que un texto se interprete como HTML al insertarlo en la página.
+ */
+export const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+/**
+ * 8. VARIANTES DE UNA PALABRA CLAVE
+ * "Accesibilidad (A11y)" -> ["accesibilidad a11y", "accesibilidad", "a11y"]
+ * "ETL/ELT" -> ["etlelt", "etl", "elt"]
+ */
+export const keywordVariants = (keyword) => {
+    const variants = new Set([normalizeText(keyword)]);
+    const paren = keyword.match(/^(.*?)\s*\((.*)\)\s*$/);
+    const pieces = paren ? [paren[1], ...paren[2].split('/')] : keyword.split('/');
+    if (paren || pieces.length > 1) {
+        pieces.forEach(p => variants.add(normalizeText(p)));
+    }
+    return [...variants]
+        .map(v => v.replace(/\s+/g, ' ').trim())
+        .filter(v => v.length >= 2);
+};
+
+/**
+ * 9. BÚSQUEDA POR PALABRA COMPLETA
+ * Evita falsos positivos: "Java" ya no coincide con "JavaScript".
+ * Recibe el texto ya normalizado.
+ */
+export const containsKeyword = (normalizedText, keyword) => {
+    const haystack = ` ${normalizedText.replace(/\s+/g, ' ')} `;
+    return keywordVariants(keyword).some(v => haystack.includes(` ${v} `));
 };
