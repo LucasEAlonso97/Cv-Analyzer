@@ -1,5 +1,5 @@
 import { KEYWORD_DICTIONARIES, SOFT_SKILLS } from './modules/dictionary.js';
-import { formatDate, normalizeText, getScoreColor, isValidEmail } from './utils.js';
+import { formatDate, normalizeText, getScoreColor } from './utils.js';
 
 // 1. CONFIGURACIÓN (Corregido: Variables definidas fuera para que initApp las vea)
 const FECHA_LIMITE = new Date('2030-01-01'); // Extendida para que no se bloquee
@@ -59,12 +59,9 @@ function initApp() {
 async function analyzeCV() {
     const fileInput = document.getElementById('cvFile');
     const positionSelect = document.getElementById('positionSelect');
-    const emailInput = document.getElementById('userEmail'); // Capturamos el input de email
-    const sendEmailCheckbox = document.getElementById('sendEmailCheckbox'); // Capturamos el checkbox
 
     const positionKey = positionSelect.value;
     const positionName = positionSelect.options[positionSelect.selectedIndex].text;
-    const userEmail = emailInput ? emailInput.value.trim() : "";
 
     if (!fileInput.files.length) {
         alert("Por favor, selecciona un archivo.");
@@ -85,16 +82,10 @@ async function analyzeCV() {
             throw new Error("Formato de archivo no soportado.");
         }
 
-        // Enviamos el email a processAnalysis para que se guarde en el Dashboard/Leads
-        const results = processAnalysis(text, positionKey, userEmail);
+        const results = processAnalysis(text, positionKey);
         
         // Mostramos resultados y tips
         displayResults(results, positionName, positionKey);
-
-        // Lógica de envío de email (si el usuario lo pidió)
-        if (sendEmailCheckbox && sendEmailCheckbox.checked && userEmail !== "") {
-            enviarResultadosPorEmail(userEmail, results, positionName);
-        }
 
     } catch (error) {
         console.error("Error en el análisis:", error);
@@ -105,7 +96,7 @@ async function analyzeCV() {
     }
 }
 // 4. PROCESAMIENTO
-function processAnalysis(text, positionKey, email) {
+function processAnalysis(text, positionKey) {
     const cleanText = normalizeText(text);
     const keywords = KEYWORD_DICTIONARIES[positionKey] || [];
     
@@ -118,12 +109,11 @@ function processAnalysis(text, positionKey, email) {
     const formatScore = text.length > 800 ? 90 : (text.length > 400 ? 60 : 30);
     const finalScore = Math.round((contentScore * CONTENT_WEIGHT) + (formatScore * FORMAT_WEIGHT));
 
-    // Persistencia en LocalStorage (Leads para el Dashboard)
+    // Historial local de análisis (solo en este navegador)
     const history = JSON.parse(localStorage.getItem('cv_analysis_history') || '[]');
     history.push({
         date: formatDate(new Date()),
         position: positionKey,
-        email: email || 'Anónimo',
         score: finalScore
     });
     localStorage.setItem('cv_analysis_history', JSON.stringify(history));
@@ -301,17 +291,3 @@ function displayTips(res, posKey) {
     tipsDiv.innerHTML = tipsHTML;
 }
 
-function enviarResultadosPorEmail(email, res, position) {
-    const messageDiv = document.getElementById('emailMessage');
-    
-    // Simulación de envío
-    console.log(`Simulando envío a ${email} para la posición ${position}`);
-
-    if (messageDiv) {
-        messageDiv.style.display = 'block';
-        messageDiv.innerHTML = `✅ Informe enviado a <strong>${email}</strong>. Revisa tu carpeta de spam si no lo ves.`;
-        
-        // Se oculta a los 6 segundos
-        setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
-    }
-}

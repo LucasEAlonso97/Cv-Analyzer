@@ -150,7 +150,7 @@ main {
     width: 100%;
 }
 
-select, #userEmail {
+select {
     flex-grow: 1;
     padding: 12px;
     border: 1px solid #5a6a7a;
@@ -201,13 +201,6 @@ input[type="file"] {
     left: 0;
     top: 0;
     z-index: 5;
-}
-
-.checkbox-container {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    color: #bdc3c7;
 }
 
 button {
