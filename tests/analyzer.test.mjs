@@ -68,3 +68,36 @@ test('detecta títulos de sección aunque vengan con letras separadas', () => {
     const res = analyze('F O R M A C I Ó N  Ingeniería en Sistemas', 'FULL_STACK');
     assert.equal(res.format.checks.find(c => c.name === 'Sección de educación').ok, true);
 });
+
+test('cada puesto del selector tiene requisitos y al menos uno clave', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
+    assert.equal(keys.length, 20);
+    for (const key of keys) {
+        const reqs = ROLE_REQUIREMENTS[key];
+        assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
+        assert.ok(reqs.some(r => r.weight === 3), `${key} sin requisito clave`);
+    }
+    assert.deepEqual(Object.keys(ROLE_REQUIREMENTS).sort(), [...keys].sort());
+});
+
+test('SDET y QA Automation puntúan distinto el mismo CV', () => {
+    const cvQa = 'QA Automation. Selenium, Cypress, JavaScript. Casos de prueba, Postman, Jira, Scrum. Git.';
+    const cvSdet = 'SDET. Java, Selenium, Playwright. Diseñé el framework de automatización con Page Object, integrado en GitHub Actions con Docker. JUnit, REST Assured, Git.';
+    const qa = (cv) => evaluateRequirements(createMatcher(cv), 'QA_AUTOMATION');
+    const sdet = (cv) => evaluateRequirements(createMatcher(cv), 'SDET');
+    const pct = (reqs) => reqs.filter(r => r.met).reduce((a, r) => a + r.weight, 0) / reqs.reduce((a, r) => a + r.weight, 0);
+    assert.ok(pct(sdet(cvSdet)) > pct(sdet(cvQa)));
+    assert.ok(pct(qa(cvQa)) > pct(sdet(cvQa)));
+});
+
+test('roles nuevos reconocen su vocabulario', () => {
+    const met = (cv, role, name) => evaluateRequirements(createMatcher(cv), role).find(r => r.name === name).met;
+    assert.ok(met('Integré Mercado Pago y conciliación bancaria', 'FINTECH', 'Dominio financiero'));
+    assert.ok(met('Armé tableros en Power BI', 'DATA_ANALYST', 'Herramientas de BI'));
+    assert.ok(met('Facilité retrospectivas y dailies', 'SCRUM_MASTER', 'Scrum y ceremonias'));
+    assert.ok(met('Mesa de ayuda N1, tickets en GLPI', 'IT_SUPPORT', 'Soporte técnico'));
+    assert.ok(!met('Less is more, room for growth', 'SCRUM_MASTER', 'Marcos ágiles'));
+});

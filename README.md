@@ -12,7 +12,8 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **Español e inglés:** reconoce sinónimos en los dos idiomas ("pruebas unitarias" y "unit tests", "trabajo en equipo" y "teamwork").
 - **Búsqueda por palabra completa:** "Java" no coincide con "JavaScript", y C#, C++ y .NET se reconocen bien.
 - **Estructura para ATS:** revisa contacto, links, secciones, fechas y extensión.
-- **10 perfiles:** Full-Stack, Frontend, Backend, Data, Cloud, MLOps, QA Automation, QA Manual, Ciberseguridad y Product Manager.
+- **20 perfiles:** Full-Stack, Frontend, Backend, Mobile, Fintech, Data Analyst, Data Scientist, Data Engineer, MLOps, Cloud, DevOps/SRE, Soporte IT, QA Automation, SDET, QA Manual, Ciberseguridad, Product Manager, Analista Funcional, UX/UI y Scrum Master.
+- **QA Automation y SDET por separado:** el SDET pesa más la programación, el diseño del framework de testing y la integración en CI/CD; el QA Automation, el uso de herramientas y el diseño de casos.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
 - **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
 - **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.

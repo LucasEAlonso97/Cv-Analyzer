@@ -85,7 +85,64 @@ const G = {
     backlog: { name: 'Backlog y requerimientos', terms: ['user stories', 'historias de usuario', 'backlog', 'product backlog', 'PRD', 'requerimientos', 'requirements', 'especificaciones', 'criterios de aceptación'] },
     stakeholders: { name: 'Negocio y stakeholders', terms: ['stakeholders', 'negocio', 'business', 'go-to-market', 'GTM', 'clientes', 'customers', 'ventas', 'sales'] },
     dataBasic: { name: 'Datos', terms: ['SQL', 'datos', 'data', 'Excel', 'Looker', 'Tableau', 'Power BI', 'Metabase'] },
-    techLiteracy: { name: 'Base técnica', terms: ['API', 'APIs', 'IA', 'AI', 'inteligencia artificial', 'arquitectura', 'técnico', 'technical', 'desarrollo', 'development', 'SaaS'] }
+    techLiteracy: { name: 'Base técnica', terms: ['API', 'APIs', 'IA', 'AI', 'inteligencia artificial', 'arquitectura', 'técnico', 'technical', 'desarrollo', 'development', 'SaaS'] },
+
+    // ---------- SDET ----------
+    testFramework: { name: 'Diseño de frameworks de testing', terms: ['framework de automatización', 'frameworks de automatización', 'automation framework', 'test framework', 'testing framework', 'Page Object', 'Page Object Model', 'POM', 'Screenplay', 'arquitectura de tests', 'test architecture', 'test harness'] },
+    contractMocks: { name: 'Contract testing y mocks', terms: ['contract testing', 'Pact', 'WireMock', 'MockServer', 'mocks', 'mocking', 'stubs', 'test doubles', 'Testcontainers'] },
+
+    // ---------- Mobile ----------
+    mobileFw: { name: 'Desarrollo mobile', terms: ['React Native', 'Flutter', 'SwiftUI', 'UIKit', 'Jetpack Compose', 'Android', 'iOS', 'Xamarin', '.NET MAUI', 'MAUI', 'Ionic', 'Expo Go', 'Kotlin Multiplatform'] },
+    mobileLang: { name: 'Lenguaje mobile', terms: ['Swift', 'Kotlin', 'Dart', 'Objective-C', 'Java', 'TypeScript', 'JavaScript'] },
+    mobileStores: { name: 'Publicación en tiendas', terms: ['App Store', 'Google Play', 'Play Store', 'TestFlight', 'Fastlane', 'App Store Connect', 'Play Console', 'Codemagic', 'Bitrise', 'EAS'] },
+    mobileNative: { name: 'Funciones nativas', terms: ['notificaciones push', 'push notifications', 'Firebase', 'FCM', 'geolocalización', 'geolocation', 'offline', 'deep links', 'deep linking', 'SQLite', 'Realm', 'Core Data', 'Room Database', 'biometría', 'biometrics'] },
+    mobileTesting: { name: 'Testing mobile', terms: ['Detox', 'XCTest', 'XCUITest', 'Espresso', 'Appium', 'Maestro', 'Jest', 'unit tests', 'tests unitarios', 'pruebas unitarias', 'testing'] },
+
+    // ---------- DevOps / SRE ----------
+    orchestration: { name: 'Contenedores y orquestación', terms: ['Kubernetes', 'K8s', 'EKS', 'AKS', 'GKE', 'OpenShift', 'Docker', 'Helm', 'ECS', 'Nomad'] },
+    gitops: { name: 'GitOps y releases', terms: ['GitOps', 'Argo CD', 'ArgoCD', 'Flux', 'Helm', 'Spinnaker', 'blue-green', 'canary', 'feature flags', 'rollback'] },
+    sre: { name: 'Prácticas de SRE', terms: ['SRE', 'site reliability', 'SLO', 'SLOs', 'SLI', 'SLA', 'error budget', 'on-call', 'guardias', 'postmortem', 'postmortems', 'post-mortem', 'alta disponibilidad', 'high availability', 'disaster recovery', 'incident management', 'gestión de incidentes'] },
+    devopsScripting: { name: 'Scripting', terms: ['Bash', 'Python', 'Go', 'Golang', 'PowerShell', 'scripting', 'shell'] },
+
+    // ---------- Datos: análisis y ciencia ----------
+    biTools: { name: 'Herramientas de BI', terms: ['Power BI', 'Tableau', 'Looker', 'Looker Studio', 'Data Studio', 'Metabase', 'Qlik', 'Qlik Sense', 'Superset', 'Redash'] },
+    spreadsheets: { name: 'Excel avanzado', terms: ['Excel', 'Google Sheets', 'tablas dinámicas', 'pivot tables', 'BUSCARV', 'VLOOKUP', 'XLOOKUP', 'Power Query', 'macros', 'VBA'] },
+    dataViz: { name: 'Visualización y reportes', terms: ['dashboards', 'dashboard', 'tableros', 'reportes', 'reportería', 'reporting', 'visualización de datos', 'data visualization', 'storytelling', 'data storytelling', 'informes'] },
+    stats: { name: 'Estadística', terms: ['estadística', 'statistics', 'estadístico', 'statistical', 'A/B testing', 'tests A/B', 'pruebas de hipótesis', 'hypothesis testing', 'regresión', 'regression', 'probabilidad', 'probability', 'inferencia', 'inference'] },
+    dataScienceLibs: { name: 'Librerías de ciencia de datos', terms: ['pandas', 'NumPy', 'SciPy', 'scikit-learn', 'sklearn', 'statsmodels', 'Matplotlib', 'Seaborn', 'Plotly', 'Jupyter', 'RStudio', 'tidyverse', 'ggplot2'] },
+    nlpLlm: { name: 'NLP / IA generativa', terms: ['NLP', 'procesamiento de lenguaje natural', 'natural language processing', 'LLM', 'LLMs', 'RAG', 'embeddings', 'LangChain', 'OpenAI', 'prompt engineering', 'IA generativa', 'generative AI', 'GenAI', 'computer vision', 'visión por computadora'] },
+
+    // ---------- Fintech ----------
+    finDomain: { name: 'Dominio financiero', terms: ['fintech', 'pagos', 'payments', 'pasarela de pagos', 'payment gateway', 'Stripe', 'Mercado Pago', 'MercadoPago', 'PayPal', 'Adyen', 'banca', 'banking', 'home banking', 'bancos', 'transferencias', 'billetera virtual', 'billeteras', 'wallet', 'tarjetas de crédito', 'medios de pago', 'conciliación', 'reconciliation', 'ledger', 'contabilidad', 'accounting', 'finanzas', 'finance', 'financiero', 'financial', 'trading', 'inversiones', 'investments', 'créditos', 'préstamos', 'lending', 'seguros', 'insurtech'] },
+    finCompliance: { name: 'Regulación y fraude', terms: ['KYC', 'AML', 'PLD', 'prevención de lavado', 'anti-money laundering', 'PCI DSS', 'PCI', 'BCRA', 'CNV', 'regulatorio', 'regulatory', 'compliance', 'fraude', 'fraud', 'antifraude', 'prevención de fraude', 'scoring crediticio', 'credit scoring', 'gestión de riesgo', 'gestión de riesgos', 'risk management'] },
+    transactions: { name: 'Transacciones y consistencia', terms: ['transacciones', 'transactions', 'transaccional', 'ACID', 'idempotencia', 'idempotency', 'concurrencia', 'concurrency', 'consistencia', 'consistency', 'Kafka', 'RabbitMQ', 'SQS', 'event sourcing', 'colas de mensajes', 'message queues'] },
+
+    // ---------- Business Analyst ----------
+    elicitation: { name: 'Relevamiento y análisis funcional', terms: ['relevamiento', 'relevamientos', 'levantamiento de requerimientos', 'requirements gathering', 'requirements elicitation', 'análisis funcional', 'analista funcional', 'functional analysis', 'especificación funcional', 'especificaciones funcionales', 'functional specification', 'casos de uso', 'use cases', 'documentación funcional', 'business analysis', 'análisis de negocio'] },
+    processModeling: { name: 'Modelado de procesos', terms: ['BPMN', 'modelado de procesos', 'process modeling', 'process mapping', 'mapeo de procesos', 'diagramas de flujo', 'flowcharts', 'flujogramas', 'UML', 'AS-IS', 'TO-BE', 'Bizagi', 'mejora de procesos', 'process improvement'] },
+    docTools: { name: 'Herramientas de documentación', terms: ['Confluence', 'Jira', 'Miro', 'Visio', 'Lucidchart', 'Draw.io', 'Notion', 'Azure DevOps', 'Figma'] },
+    uat: { name: 'Validación con usuarios', terms: ['UAT', 'pruebas de aceptación', 'user acceptance testing', 'testing funcional', 'pruebas funcionales', 'validación funcional', 'criterios de aceptación', 'acceptance criteria'] },
+
+    // ---------- UX / UI ----------
+    designTools: { name: 'Herramientas de diseño', terms: ['Figma', 'Sketch', 'Adobe XD', 'Framer', 'Illustrator', 'Photoshop', 'InVision', 'Penpot', 'Axure'] },
+    uxResearch: { name: 'Investigación UX', terms: ['user research', 'investigación de usuarios', 'UX research', 'entrevistas a usuarios', 'user interviews', 'pruebas de usabilidad', 'usability testing', 'test de usabilidad', 'user personas', 'buyer persona', 'journey map', 'customer journey', 'card sorting', 'heurísticas', 'heuristic evaluation', 'benchmark'] },
+    prototyping: { name: 'Wireframes y prototipos', terms: ['wireframes', 'wireframing', 'prototipos', 'prototipado', 'prototyping', 'prototypes', 'mockups', 'user flows', 'flujos de usuario', 'arquitectura de información', 'information architecture'] },
+    designSystem: { name: 'Design system', terms: ['design system', 'design systems', 'sistema de diseño', 'UI kit', 'guía de estilos', 'style guide', 'atomic design', 'design tokens'] },
+    portfolio: { name: 'Portfolio', terms: ['portfolio', 'portafolio', 'Behance', 'Dribbble'] },
+
+    // ---------- Soporte IT ----------
+    helpdesk: { name: 'Soporte técnico', terms: ['soporte técnico', 'technical support', 'help desk', 'helpdesk', 'mesa de ayuda', 'service desk', 'soporte IT', 'IT support', 'soporte a usuarios', 'soporte de primer nivel', 'soporte nivel 1', 'N1', 'N2', 'tickets'] },
+    osOffice: { name: 'Sistemas operativos y ofimática', terms: ['Windows', 'Windows 10', 'Windows 11', 'Windows Server', 'Linux', 'macOS', 'Office 365', 'Microsoft 365', 'M365', 'Google Workspace', 'Outlook', 'Exchange'] },
+    identity: { name: 'Usuarios y permisos', terms: ['Active Directory', 'Azure AD', 'Entra ID', 'Microsoft Entra', 'GPO', 'directivas de grupo', 'LDAP', 'gestión de usuarios', 'user management', 'permisos', 'Intune'] },
+    itsm: { name: 'Gestión de servicios (ITSM)', terms: ['ITIL', 'ServiceNow', 'Jira Service Management', 'GLPI', 'Zendesk', 'Freshdesk', 'Freshservice', 'osTicket', 'SLA', 'gestión de incidentes'] },
+    hardwareIT: { name: 'Hardware y equipos', terms: ['hardware', 'impresoras', 'printers', 'periféricos', 'armado de PC', 'mantenimiento de equipos', 'reparación de PC', 'notebooks', 'backups', 'copias de seguridad', 'antivirus', 'acceso remoto', 'remote desktop', 'TeamViewer', 'AnyDesk'] },
+
+    // ---------- Scrum Master ----------
+    scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
+    agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
+    agileCerts: { name: 'Certificaciones ágiles', terms: ['PSM', 'PSM I', 'CSM', 'Certified ScrumMaster', 'Professional Scrum Master', 'PSPO', 'CSPO', 'ICP-ACC', 'SAFe Agilist', 'KMP', 'PMI-ACP'] },
+    agileMetrics: { name: 'Métricas ágiles', terms: ['velocity', 'burndown', 'burnup', 'lead time', 'cycle time', 'throughput', 'métricas ágiles', 'agile metrics', 'cumulative flow', 'flujo acumulado'] },
+    facilitation: { name: 'Facilitación y coaching', terms: ['facilitación', 'facilitation', 'facilitador', 'facilitator', 'coaching', 'agile coach', 'coach ágil', 'impedimentos', 'impediments', 'resolución de conflictos', 'conflict resolution', 'mejora continua', 'continuous improvement'] }
 };
 
 const req = (group, weight) => ({ ...group, weight });
@@ -140,6 +197,58 @@ export const ROLE_REQUIREMENTS = {
         req(G.strategy, 3), req(G.metrics, 3), req(G.discovery, 3),
         req(G.backlog, 2), req(G.agile, 2),
         req(G.design, 1), req(G.stakeholders, 1), req(G.dataBasic, 1), req(G.techLiteracy, 1)
+    ],
+    // SDET: más desarrollador que QA. Programar y construir el framework pesa más
+    // que en QA Automation, y los tests tienen que correr en el pipeline.
+    SDET: [
+        req(G.qaLang, 3), req(G.testFramework, 3), req(G.e2eTools, 3), req(G.cicd, 3),
+        req(G.apiTesting, 2), req(G.unitFw, 2), req(G.git, 2), req(G.containers, 2),
+        req(G.contractMocks, 1), req(G.perfTesting, 1), req(G.cloud, 1), req(G.sql, 1)
+    ],
+    MOBILE: [
+        req(G.mobileFw, 3), req(G.mobileLang, 3),
+        req(G.apis, 2), req(G.mobileNative, 2), req(G.git, 2), req(G.mobileTesting, 2),
+        req(G.mobileStores, 1), req(G.stateMgmt, 1), req(G.cicd, 1), req(G.a11yResponsive, 1), req(G.agile, 1)
+    ],
+    FINTECH: [
+        req(G.backendLang, 3), req(G.sql, 3), req(G.finDomain, 3),
+        req(G.apis, 2), req(G.auth, 2), req(G.devTesting, 2), req(G.finCompliance, 2), req(G.git, 2),
+        req(G.transactions, 1), req(G.cloud, 1), req(G.containers, 1), req(G.agile, 1)
+    ],
+    DEVOPS_SRE: [
+        req(G.cicd, 3), req(G.orchestration, 3), req(G.cloudProvider, 3),
+        req(G.iac, 2), req(G.monitoring, 2), req(G.linux, 2), req(G.devopsScripting, 2),
+        req(G.sre, 1), req(G.gitops, 1), req(G.networking, 1), req(G.cloudSecurity, 1)
+    ],
+    DATA_ANALYST: [
+        req(G.sql, 3), req(G.biTools, 3), req(G.spreadsheets, 2),
+        req(G.dataViz, 2), req(G.metrics, 2), req(G.python, 2),
+        req(G.stats, 1), req(G.warehouse, 1), req(G.stakeholders, 1)
+    ],
+    DATA_SCIENTIST: [
+        req(G.python, 3), req(G.mlFw, 3), req(G.stats, 3),
+        req(G.sql, 2), req(G.dataScienceLibs, 2), req(G.dataViz, 2),
+        req(G.nlpLlm, 1), req(G.mlDeploy, 1), req(G.bigData, 1), req(G.git, 1)
+    ],
+    BUSINESS_ANALYST: [
+        req(G.elicitation, 3), req(G.backlog, 3),
+        req(G.processModeling, 2), req(G.stakeholders, 2), req(G.dataBasic, 2), req(G.agile, 2),
+        req(G.uat, 1), req(G.docTools, 1), req(G.apis, 1)
+    ],
+    UX_UI: [
+        req(G.designTools, 3), req(G.prototyping, 3), req(G.uxResearch, 3),
+        req(G.designSystem, 2), req(G.a11yResponsive, 2), req(G.portfolio, 2),
+        req(G.htmlCss, 1), req(G.metrics, 1), req(G.agile, 1)
+    ],
+    SCRUM_MASTER: [
+        req(G.scrum, 3), req(G.facilitation, 3),
+        req(G.agileFrameworks, 2), req(G.agileCerts, 2), req(G.agileMetrics, 2),
+        req(G.docTools, 1), req(G.stakeholders, 1)
+    ],
+    IT_SUPPORT: [
+        req(G.helpdesk, 3), req(G.osOffice, 3),
+        req(G.identity, 2), req(G.networking, 2), req(G.itsm, 2),
+        req(G.hardwareIT, 1), req(G.linux, 1), req(G.cloudProvider, 1)
     ]
 };
 
