@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 20);
+    assert.equal(keys.length, 24);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -100,4 +100,21 @@ test('roles nuevos reconocen su vocabulario', () => {
     assert.ok(met('Facilité retrospectivas y dailies', 'SCRUM_MASTER', 'Scrum y ceremonias'));
     assert.ok(met('Mesa de ayuda N1, tickets en GLPI', 'IT_SUPPORT', 'Soporte técnico'));
     assert.ok(!met('Less is more, room for growth', 'SCRUM_MASTER', 'Marcos ágiles'));
+});
+
+test('los puestos de ciberseguridad distinguen un perfil SOC de uno ofensivo', () => {
+    const pct = (cv, role) => {
+        const reqs = evaluateRequirements(createMatcher(cv), role);
+        return reqs.filter(r => r.met).reduce((a, r) => a + r.weight, 0) / reqs.reduce((a, r) => a + r.weight, 0);
+    };
+    const soc = 'Analista SOC N1. Monitoreo 24/7 en Splunk y Microsoft Sentinel, triage de alertas, respuesta a incidentes, análisis de logs con Sysmon, MITRE ATT&CK, firewalls. CompTIA Security+.';
+    const pentest = 'Pentester. OWASP Top 10, Burp Suite, Nmap, Metasploit, inyección SQL, XSS, escalada de privilegios en Active Directory con BloodHound. Informes con CVSS. OSCP, Hack The Box.';
+    assert.ok(pct(soc, 'SOC_ANALYST') > pct(soc, 'PENTESTER'));
+    assert.ok(pct(pentest, 'PENTESTER') > pct(pentest, 'SOC_ANALYST'));
+});
+
+test('mencionar "security" no cuenta como la certificación Security+', () => {
+    const certs = evaluateRequirements(createMatcher('Trabajé en security y cloud security'), 'SOC_ANALYST')
+        .find(r => r.name === 'Certificaciones de SOC');
+    assert.equal(certs.met, false);
 });

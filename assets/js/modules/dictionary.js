@@ -137,6 +137,27 @@ const G = {
     itsm: { name: 'Gestión de servicios (ITSM)', terms: ['ITIL', 'ServiceNow', 'Jira Service Management', 'GLPI', 'Zendesk', 'Freshdesk', 'Freshservice', 'osTicket', 'SLA', 'gestión de incidentes'] },
     hardwareIT: { name: 'Hardware y equipos', terms: ['hardware', 'impresoras', 'printers', 'periféricos', 'armado de PC', 'mantenimiento de equipos', 'reparación de PC', 'notebooks', 'backups', 'copias de seguridad', 'antivirus', 'acceso remoto', 'remote desktop', 'TeamViewer', 'AnyDesk'] },
 
+    // ---------- Ciberseguridad por puesto ----------
+    alertTriage: { name: 'Triage de alertas', terms: ['triage', 'alertas', 'alerts', 'alert triage', 'playbooks', 'runbooks', 'SOAR', 'casos de seguridad', 'falsos positivos', 'false positives', 'escalamiento', 'escalation', 'monitoreo 24/7', '24x7'] },
+    threatIntel: { name: 'Threat intelligence', terms: ['threat intelligence', 'inteligencia de amenazas', 'CTI', 'MITRE ATT&CK', 'MITRE', 'ATT&CK', 'IOC', 'IOCs', 'IoC', 'TTPs', 'VirusTotal', 'MISP', 'threat hunting'] },
+    logSources: { name: 'Análisis de logs', terms: ['logs', 'análisis de logs', 'log analysis', 'Windows Event Logs', 'Event Viewer', 'Sysmon', 'syslog', 'Zeek', 'Suricata', 'Snort', 'KQL', 'SPL'] },
+    webAppSec: { name: 'Seguridad de aplicaciones web', terms: ['OWASP Top 10', 'OWASP', 'XSS', 'cross-site scripting', 'SQL injection', 'inyección SQL', 'SQLi', 'CSRF', 'SSRF', 'IDOR', 'RCE', 'Burp Suite', 'OWASP ZAP', 'ZAP', 'seguridad web', 'web security'] },
+    adAttacks: { name: 'Active Directory y post-explotación', terms: ['Active Directory', 'BloodHound', 'Kerberoasting', 'Kerberos', 'Mimikatz', 'privilege escalation', 'escalada de privilegios', 'escalamiento de privilegios', 'lateral movement', 'movimiento lateral', 'Impacket', 'CrackMapExec', 'NetExec'] },
+    secReporting: { name: 'Reportes de vulnerabilidades', terms: ['CVSS', 'CVE', 'CVEs', 'informe técnico', 'informes técnicos', 'reporte de vulnerabilidades', 'vulnerability report', 'pentest report', 'informe de pentest', 'remediación', 'remediation', 'informe ejecutivo'] },
+    offensiveCerts: { name: 'Certificaciones ofensivas', terms: ['OSCP', 'OSEP', 'OSWE', 'eJPT', 'eCPPT', 'eWPT', 'eWPTX', 'PNPT', 'CRTP', 'CRTO', 'CEH', 'GPEN'] },
+    ctf: { name: 'CTFs y práctica', terms: ['CTF', 'CTFs', 'Hack The Box', 'HackTheBox', 'HTB', 'TryHackMe', 'bug bounty', 'HackerOne', 'Bugcrowd', 'Intigriti', 'PortSwigger', 'VulnHub'] },
+    socCerts: { name: 'Certificaciones de SOC', terms: ['CompTIA Security+', 'CySA+', 'CompTIA CySA+', 'BTL1', 'Blue Team Level 1', 'SC-200', 'GCIH', 'CCNA CyberOps', 'Cisco CyberOps', 'Splunk Core Certified'] },
+    secureDev: { name: 'Desarrollo seguro (SAST/DAST/SCA)', terms: ['SAST', 'DAST', 'SCA', 'IAST', 'Snyk', 'SonarQube', 'Checkmarx', 'Veracode', 'Semgrep', 'Fortify', 'Dependabot', 'GitHub Advanced Security', 'secure code review', 'revisión de código seguro', 'código seguro', 'secure coding', 'desarrollo seguro', 'SSDLC', 'secure SDLC'] },
+    threatModeling: { name: 'Modelado de amenazas', terms: ['threat modeling', 'modelado de amenazas', 'STRIDE', 'PASTA', 'arquitectura segura', 'security architecture', 'security by design', 'seguridad desde el diseño'] },
+    containerSec: { name: 'Seguridad de contenedores y supply chain', terms: ['Trivy', 'Grype', 'container security', 'seguridad de contenedores', 'Kubernetes security', 'image scanning', 'Falco', 'OPA', 'Gatekeeper', 'Kyverno', 'SBOM', 'supply chain security', 'Sigstore', 'Cosign', 'secrets scanning', 'Gitleaks', 'Vault', 'HashiCorp Vault'] },
+    cspm: { name: 'Postura de seguridad cloud', terms: ['CSPM', 'CNAPP', 'CWPP', 'Wiz', 'Prisma Cloud', 'Orca', 'Security Hub', 'AWS Security Hub', 'GuardDuty', 'Defender for Cloud', 'Microsoft Defender for Cloud', 'Security Command Center', 'CloudTrail', 'AWS Config', 'Azure Policy'] },
+    cloudSecCerts: { name: 'Certificaciones de seguridad cloud', terms: ['AWS Certified Security', 'AWS Security Specialty', 'AZ-500', 'SC-100', 'CCSP', 'CCSK', 'Google Professional Cloud Security Engineer'] },
+    riskMgmt: { name: 'Gestión de riesgos', terms: ['gestión de riesgos', 'gestión de riesgo', 'risk management', 'análisis de riesgos', 'risk assessment', 'evaluación de riesgos', 'matriz de riesgos', 'risk register', 'registro de riesgos', 'third-party risk', 'riesgo de terceros', 'TPRM', 'BIA'] },
+    secPolicies: { name: 'Políticas, controles y continuidad', terms: ['políticas de seguridad', 'security policies', 'procedimientos', 'procedures', 'controles', 'controls', 'SGSI', 'ISMS', 'BCP', 'DRP', 'continuidad del negocio', 'business continuity', 'plan de continuidad', 'concientización', 'security awareness', 'clasificación de la información'] },
+    audits: { name: 'Auditorías', terms: ['auditoría', 'auditorías', 'audit', 'audits', 'auditor', 'auditor interno', 'internal audit', 'evidencias', 'hallazgos', 'findings', 'gap analysis', 'análisis de brechas', 'certificación ISO'] },
+    grcCerts: { name: 'Certificaciones de GRC', terms: ['CISA', 'CISM', 'CISSP', 'CRISC', 'CGEIT', 'ISO 27001 Lead Auditor', 'ISO 27001 Lead Implementer', 'Lead Auditor', 'Lead Implementer', 'ISO 27001 Internal Auditor'] },
+    privacy: { name: 'Protección de datos', terms: ['protección de datos', 'protección de datos personales', 'datos personales', 'data protection', 'privacidad', 'privacy', 'GDPR', 'RGPD', 'Ley 25.326', 'LGPD', 'DPO', 'DPIA'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -188,10 +209,31 @@ export const ROLE_REQUIREMENTS = {
         req(G.bugReporting, 2), req(G.testMgmt, 2), req(G.agile, 2),
         req(G.apiTesting, 1), req(G.sql, 1), req(G.a11yResponsive, 1), req(G.mobile, 1)
     ],
-    CYBERSECURITY: [
-        req(G.secBase, 3), req(G.pentest, 2), req(G.siem, 2), req(G.netSec, 2),
-        req(G.compliance, 2), req(G.secScripting, 2),
-        req(G.incident, 1), req(G.cloudSecurity, 1), req(G.cloudProvider, 1)
+    // ---------- Ciberseguridad ----------
+    SOC_ANALYST: [
+        req(G.siem, 3), req(G.alertTriage, 3), req(G.incident, 3),
+        req(G.logSources, 2), req(G.netSec, 2), req(G.threatIntel, 2), req(G.osOffice, 2),
+        req(G.secScripting, 1), req(G.socCerts, 1), req(G.cloudProvider, 1)
+    ],
+    PENTESTER: [
+        req(G.pentest, 3), req(G.webAppSec, 3), req(G.netSec, 2),
+        req(G.secScripting, 2), req(G.adAttacks, 2), req(G.secReporting, 2),
+        req(G.offensiveCerts, 1), req(G.ctf, 1), req(G.cloudProvider, 1), req(G.apis, 1)
+    ],
+    APPSEC: [
+        req(G.secureDev, 3), req(G.webAppSec, 3), req(G.cicd, 3),
+        req(G.backendLang, 2), req(G.threatModeling, 2), req(G.auth, 2), req(G.containerSec, 2),
+        req(G.git, 1), req(G.cloudSecurity, 1), req(G.secReporting, 1)
+    ],
+    CLOUD_SECURITY: [
+        req(G.cloudProvider, 3), req(G.cloudSecurity, 3), req(G.cspm, 2),
+        req(G.iac, 2), req(G.networking, 2), req(G.containerSec, 2), req(G.monitoring, 2),
+        req(G.compliance, 1), req(G.incident, 1), req(G.cloudSecCerts, 1), req(G.secScripting, 1)
+    ],
+    GRC: [
+        req(G.compliance, 3), req(G.riskMgmt, 3),
+        req(G.secPolicies, 2), req(G.audits, 2), req(G.secBase, 2),
+        req(G.grcCerts, 1), req(G.privacy, 1), req(G.docTools, 1), req(G.stakeholders, 1)
     ],
     PRODUCT_MANAGER: [
         req(G.strategy, 3), req(G.metrics, 3), req(G.discovery, 3),
