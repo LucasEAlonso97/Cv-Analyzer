@@ -14,6 +14,7 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **Estructura para ATS:** revisa contacto, links, secciones, fechas y extensión.
 - **10 perfiles:** Full-Stack, Frontend, Backend, Data, Cloud, MLOps, QA Automation, QA Manual, Ciberseguridad y Product Manager.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
+- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
 - **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.
 
 ## Cómo se calcula el puntaje
@@ -45,6 +46,7 @@ assets/
       analyzer.js        # lógica del análisis (sin DOM)
       dictionary.js      # requisitos por perfil y habilidades blandas
       email.js           # envío del informe con EmailJS
+      tracking.js        # eventos anónimos para Google Analytics 4
 tests/
   analyzer.test.mjs      # npm test
 ```

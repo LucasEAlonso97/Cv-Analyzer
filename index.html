@@ -2,6 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Google Analytics 4: estadísticas anónimas de uso. El CV nunca se envía. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W240F31KMM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-W240F31KMM');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV Analyzer · ¿Tu CV pasa el filtro ATS?</title>
     <meta name="description" content="Subí tu CV en PDF o Word y descubrí qué tan compatible es con los filtros ATS para roles tech. El archivo se analiza en tu navegador y no se sube a ningún servidor.">
@@ -168,6 +176,7 @@
         <div class="container footer-inner">
             <p>Hecho por <a href="https://lucas-alonso-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Lucas Alonso</a></p>
             <p class="muted small">El puntaje es orientativo: cada empresa configura su ATS de forma distinta.</p>
+            <p class="muted small">Usamos Google Analytics para contar visitas y análisis de forma anónima. Tu CV nunca se envía.</p>
         </div>
     </footer>
 

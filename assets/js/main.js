@@ -1,5 +1,6 @@
 import { analyze, buildTips } from './modules/analyzer.js';
 import { canSendEmail, sendReport, renderCaptcha, getCaptchaToken, resetCaptcha } from './modules/email.js';
+import { track, scoreRange } from './modules/tracking.js';
 import { formatDate, getScoreColor, escapeHtml, isValidEmail } from './utils.js';
 
 // 1. CONFIGURACIÓN
@@ -65,7 +66,10 @@ function setFile(file) {
     }
     display.innerHTML = `<strong>${escapeHtml(selectedFile.name)}</strong> · listo para analizar`;
     dropzone.classList.add('has-file');
+    track('cv_seleccionado', { tipo_archivo: fileType(selectedFile) });
 }
+
+const fileType = (file) => (file.name.split('.').pop() || 'otro').toLowerCase();
 
 // 3. FLUJO PRINCIPAL
 async function analyzeCV() {
@@ -88,8 +92,17 @@ async function analyzeCV() {
         const analysis = processAnalysis(text, positionKey, positionName);
         lastAnalysis = analysis;
         displayResults(analysis);
+        track('cv_analizado', {
+            puesto: positionName,
+            puntaje: analysis.finalScore,
+            rango_puntaje: scoreRange(analysis.finalScore),
+            requisitos_cumplidos: analysis.met.length,
+            requisitos_faltantes: analysis.missing.length,
+            tipo_archivo: fileType(selectedFile)
+        });
     } catch (error) {
         console.error('Error en el análisis:', error);
+        track('error_analisis', { puesto: positionName, tipo_archivo: fileType(selectedFile) });
         showError(error.message || 'Hubo un error al procesar el archivo.');
     } finally {
         setLoading(false);
@@ -257,6 +270,7 @@ function displayResults(res) {
 }
 
 function resetAnalyzer() {
+    track('analizar_otro');
     $('results').hidden = true;
     $('cvFile').value = '';
     setFile(null);
@@ -301,10 +315,12 @@ async function handleEmailSubmit(e) {
 
     try {
         await sendReport(email, lastAnalysis, captchaToken);
+        track('informe_enviado', { puesto: lastAnalysis.positionName, rango_puntaje: scoreRange(lastAnalysis.finalScore) });
         setEmailStatus(`Listo, te enviamos el informe a ${email}. Si no lo ves en unos minutos, revisá spam.`, 'ok');
         btn.textContent = 'Enviado ✓';
     } catch (error) {
         console.error('Error al enviar el email:', error);
+        track('error_informe');
         setEmailStatus('No pudimos enviar el informe. Probá de nuevo en un rato.', 'err');
         btn.disabled = false;
         btn.textContent = 'Enviar informe';
