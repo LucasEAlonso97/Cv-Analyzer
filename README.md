@@ -62,13 +62,15 @@ Hace falta un servidor (no alcanza con abrir el archivo) porque el código usa E
 
 ## Activar el envío por email
 
-La sección "Recibí el informe por email" aparece solo cuando `assets/js/config.js` tiene los tres valores cargados.
+> **Seguridad:** las claves de EmailJS quedan visibles en el navegador (es inevitable en un sitio estático). Lo que impide que alguien use tu plantilla para mandar mails desde tu cuenta es el **reCAPTCHA v2** activado en la plantilla: EmailJS rechaza los envíos sin un captcha resuelto. Usá además una casilla de Gmail dedicada al proyecto, no la personal.
+
+La sección "Recibí el informe por email" aparece solo cuando `assets/js/config.js` tiene los cuatro valores cargados (incluida la site key de reCAPTCHA).
 
 1. Creá una cuenta gratis en [EmailJS](https://www.emailjs.com).
 2. En **Email Services**, conectá tu casilla (por ejemplo Gmail) y copiá el **Service ID**.
 3. En **Email Templates**, creá una plantilla:
    - **To Email:** `{{to_email}}`
-   - **Subject:** `Tu análisis de CV: {{score}} para {{position}}`
+   - **Subject:** un texto fijo, por ejemplo `Tu informe de CV Analyzer`. No uses variables en el asunto: llegan desde el navegador y cualquiera podría cambiarlas.
    - **Content:**
      ```
      Hola,

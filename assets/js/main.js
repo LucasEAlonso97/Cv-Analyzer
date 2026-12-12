@@ -1,5 +1,5 @@
 import { analyze, buildTips } from './modules/analyzer.js';
-import { canSendEmail, sendReport } from './modules/email.js';
+import { canSendEmail, sendReport, renderCaptcha, getCaptchaToken, resetCaptcha } from './modules/email.js';
 import { formatDate, getScoreColor, escapeHtml, isValidEmail } from './utils.js';
 
 // 1. CONFIGURACIÓN
@@ -245,6 +245,7 @@ function displayResults(res) {
 
     $('emailBlock').hidden = !canSendEmail();
     resetEmailForm();
+    renderCaptcha('emailCaptcha');
 
     // Animación de puntaje y barras
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -288,12 +289,18 @@ async function handleEmailSubmit(e) {
         return;
     }
 
+    const captchaToken = getCaptchaToken();
+    if (!captchaToken) {
+        setEmailStatus('Marcá la casilla "No soy un robot" para enviar el informe.', 'err');
+        return;
+    }
+
     const btn = $('btnEmail');
     btn.disabled = true;
     btn.textContent = 'Enviando…';
 
     try {
-        await sendReport(email, lastAnalysis);
+        await sendReport(email, lastAnalysis, captchaToken);
         setEmailStatus(`Listo, te enviamos el informe a ${email}. Si no lo ves en unos minutos, revisá spam.`, 'ok');
         btn.textContent = 'Enviado ✓';
     } catch (error) {
@@ -301,5 +308,6 @@ async function handleEmailSubmit(e) {
         setEmailStatus('No pudimos enviar el informe. Probá de nuevo en un rato.', 'err');
         btn.disabled = false;
         btn.textContent = 'Enviar informe';
+        resetCaptcha();
     }
 }

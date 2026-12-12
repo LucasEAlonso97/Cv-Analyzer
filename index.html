@@ -132,6 +132,7 @@
                         <input type="email" id="userEmail" placeholder="tu@email.com" autocomplete="email" required>
                         <button type="submit" class="btn btn-dark" id="btnEmail">Enviar informe</button>
                     </form>
+                    <div class="email-captcha" id="emailCaptcha"></div>
                     <p class="status" id="emailStatus" role="status" hidden></p>
                 </div>
 
@@ -173,6 +174,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
     <script src="https://unpkg.com/mammoth@1.4.15/mammoth.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=explicit&hl=es" async defer></script>
     <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

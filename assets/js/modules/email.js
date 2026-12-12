@@ -6,8 +6,37 @@
 import { EMAILJS_CONFIG, isEmailEnabled } from '../config.js';
 
 let initialized = false;
+let captchaWidgetId = null;
 
 export const canSendEmail = () => isEmailEnabled() && typeof window.emailjs !== 'undefined';
+
+const captchaReady = () => typeof window.grecaptcha !== 'undefined' && typeof window.grecaptcha.render === 'function';
+
+/**
+ * Dibuja el reCAPTCHA v2 en el contenedor (una sola vez).
+ * Si el script de Google todavía no cargó, reintenta en un momento.
+ */
+export function renderCaptcha(containerId) {
+    if (!canSendEmail()) return;
+    if (!captchaReady()) {
+        setTimeout(() => renderCaptcha(containerId), 300);
+        return;
+    }
+    if (captchaWidgetId === null) {
+        captchaWidgetId = window.grecaptcha.render(containerId, {
+            sitekey: EMAILJS_CONFIG.recaptchaSiteKey
+        });
+    } else {
+        window.grecaptcha.reset(captchaWidgetId);
+    }
+}
+
+export const getCaptchaToken = () =>
+    captchaReady() && captchaWidgetId !== null ? window.grecaptcha.getResponse(captchaWidgetId) : '';
+
+export const resetCaptcha = () => {
+    if (captchaReady() && captchaWidgetId !== null) window.grecaptcha.reset(captchaWidgetId);
+};
 
 /**
  * Arma los parámetros de la plantilla de EmailJS.
@@ -25,9 +54,12 @@ export const buildEmailParams = (email, analysis) => ({
     tips: analysis.tips.map(t => `• ${t.title}: ${t.text}`).join('\n')
 });
 
-export async function sendReport(email, analysis) {
+export async function sendReport(email, analysis, captchaToken) {
     if (!canSendEmail()) {
         throw new Error('El envío por email no está disponible.');
+    }
+    if (!captchaToken) {
+        throw new Error('Falta completar el reCAPTCHA.');
     }
     if (!initialized) {
         window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
@@ -36,6 +68,6 @@ export async function sendReport(email, analysis) {
     return window.emailjs.send(
         EMAILJS_CONFIG.serviceId,
         EMAILJS_CONFIG.templateId,
-        buildEmailParams(email, analysis)
+        { ...buildEmailParams(email, analysis), 'g-recaptcha-response': captchaToken }
     );
 }

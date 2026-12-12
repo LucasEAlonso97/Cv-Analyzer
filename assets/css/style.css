@@ -565,6 +565,7 @@ select:focus-visible, input:focus-visible, .btn:focus-visible, .dropzone:focus-w
 
 .email-form { display: flex; gap: 10px; }
 .email-form input { min-height: 50px; }
+.email-captcha { margin-top: 12px; min-height: 78px; }
 
 .status { margin: 0; font-size: 15px; font-weight: 600; }
 .status.ok { color: var(--green); }
