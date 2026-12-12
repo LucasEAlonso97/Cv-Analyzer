@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 24);
+    assert.equal(keys.length, 25);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -117,4 +117,14 @@ test('mencionar "security" no cuenta como la certificación Security+', () => {
     const certs = evaluateRequirements(createMatcher('Trabajé en security y cloud security'), 'SOC_ANALYST')
         .find(r => r.name === 'Certificaciones de SOC');
     assert.equal(certs.met, false);
+});
+
+test('Forward Deployed Engineer pide trabajo con clientes además de programar', () => {
+    const reqs = (cv) => evaluateRequirements(createMatcher(cv), 'FDE');
+    const clave = (cv) => reqs(cv).filter(r => r.weight === 3 && r.met).length;
+    const soloDev = 'Desarrollador Python. Desarrollé APIs REST con FastAPI y PostgreSQL. Git, Docker, AWS.';
+    const fde = soloDev + ' Lideré implementaciones con clientes enterprise, POCs y demos. Integré LLMs con RAG y agentes.';
+    assert.equal(clave(soloDev), 2);
+    assert.equal(clave(fde), 3);
+    assert.ok(reqs(fde).find(r => r.name === 'IA aplicada (LLMs)').met);
 });

@@ -158,6 +158,13 @@ const G = {
     grcCerts: { name: 'Certificaciones de GRC', terms: ['CISA', 'CISM', 'CISSP', 'CRISC', 'CGEIT', 'ISO 27001 Lead Auditor', 'ISO 27001 Lead Implementer', 'Lead Auditor', 'Lead Implementer', 'ISO 27001 Internal Auditor'] },
     privacy: { name: 'Protección de datos', terms: ['protección de datos', 'protección de datos personales', 'datos personales', 'data protection', 'privacidad', 'privacy', 'GDPR', 'RGPD', 'Ley 25.326', 'LGPD', 'DPO', 'DPIA'] },
 
+    // ---------- Forward Deployed Engineer ----------
+    fdeLang: { name: 'Lenguaje principal', terms: ['Python', 'TypeScript', 'JavaScript', 'Node.js', 'Java', 'Go', 'Golang', 'C#'] },
+    integrations: { name: 'APIs e integraciones', terms: ['integraciones', 'integración', 'integrations', 'integration', 'API', 'APIs', 'REST', 'GraphQL', 'webhooks', 'SDK', 'SDKs', 'ETL', 'conectores', 'connectors', 'middleware'] },
+    customerFacing: { name: 'Trabajo con clientes', terms: ['clientes', 'cliente', 'customers', 'customer', 'customer-facing', 'client-facing', 'de cara al cliente', 'implementaciones', 'implementación', 'implementation', 'onboarding', 'demos', 'POC', 'POCs', 'proof of concept', 'prueba de concepto', 'consultoría', 'consulting', 'pre-sales', 'preventa', 'stakeholders'] },
+    appliedAi: { name: 'IA aplicada (LLMs)', terms: ['LLM', 'LLMs', 'RAG', 'agentes', 'agents', 'AI agents', 'agentes de IA', 'prompt engineering', 'OpenAI', 'Claude', 'Anthropic', 'LangChain', 'LlamaIndex', 'embeddings', 'vector database', 'base de datos vectorial', 'pgvector', 'Pinecone', 'fine-tuning', 'evals', 'IA generativa', 'generative AI', 'GenAI'] },
+    onsite: { name: 'Trabajo en sitio y comunicación', terms: ['on-site', 'onsite', 'en sitio', 'viajes', 'travel', 'disponibilidad para viajar', 'presentaciones', 'presentations', 'workshops', 'talleres', 'capacitaciones', 'training', 'documentación', 'documentation'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -246,6 +253,12 @@ export const ROLE_REQUIREMENTS = {
         req(G.qaLang, 3), req(G.testFramework, 3), req(G.e2eTools, 3), req(G.cicd, 3),
         req(G.apiTesting, 2), req(G.unitFw, 2), req(G.git, 2), req(G.containers, 2),
         req(G.contractMocks, 1), req(G.perfTesting, 1), req(G.cloud, 1), req(G.sql, 1)
+    ],
+    // Forward Deployed Engineer: programa en serio, pero embebido con el cliente.
+    FDE: [
+        req(G.fdeLang, 3), req(G.integrations, 3), req(G.customerFacing, 3),
+        req(G.sql, 2), req(G.cloud, 2), req(G.appliedAi, 2), req(G.git, 2),
+        req(G.containers, 1), req(G.onsite, 1), req(G.frontendFw, 1)
     ],
     MOBILE: [
         req(G.mobileFw, 3), req(G.mobileLang, 3),
