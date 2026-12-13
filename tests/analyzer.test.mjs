@@ -141,3 +141,15 @@ test('los puestos de CRM, SAP, IA y gestión reconocen su vocabulario', () => {
     // "monday" o "primavera" como palabras comunes no cuentan como herramientas
     assert.ok(!met('Entré en primavera, el monday meeting', 'PROJECT_MANAGER', 'Herramientas de gestión'));
 });
+
+test('el ranking ordena los puestos y "clientes" suelto no convierte a un dev en FDE', async () => {
+    const { rankPositions } = await import('../assets/js/modules/analyzer.js');
+    const { SAMPLE_CV } = await import('../assets/js/modules/sample.js');
+    const top = rankPositions(SAMPLE_CV, 3);
+    assert.equal(top.length, 3);
+    assert.equal(top[0].positionKey, 'FULL_STACK');
+    assert.ok(top[0].skillsScore >= top[1].skillsScore && top[1].skillsScore >= top[2].skillsScore);
+    assert.ok(!top.some(t => t.positionKey === 'FDE'));
+    const soc = rankPositions('Analista SOC. Splunk, Microsoft Sentinel, triage de alertas, respuesta a incidentes, análisis de logs, MITRE ATT&CK, firewalls, Windows.', 1);
+    assert.equal(soc[0].positionKey, 'SOC_ANALYST');
+});

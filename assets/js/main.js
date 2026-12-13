@@ -1,4 +1,6 @@
-import { analyze, buildTips } from './modules/analyzer.js';
+import { analyze, buildTips, rankPositions } from './modules/analyzer.js';
+import { SAMPLE_CV } from './modules/sample.js';
+import { buildShareText, linkedinShareUrl, drawShareCard, canvasToBlob, downloadBlob } from './modules/share.js';
 import { canSendEmail, sendReport, renderCaptcha, getCaptchaToken, resetCaptcha } from './modules/email.js';
 import { track, scoreRange } from './modules/tracking.js';
 import { formatDate, getScoreColor, escapeHtml, isValidEmail } from './utils.js';
@@ -12,6 +14,14 @@ const $ = (id) => document.getElementById(id);
 
 let selectedFile = null;
 let lastAnalysis = null;
+let lastText = '';        // solo en memoria, para comparar contra otros puestos
+let isSample = false;
+
+/** Nombre visible de cada puesto, tomado del selector. */
+const positionLabel = (key) => {
+    const opt = document.querySelector(`#positionSelect option[value="${key}"]`);
+    return opt ? opt.textContent : key;
+};
 
 // 2. INICIALIZACIÓN
 document.addEventListener('DOMContentLoaded', () => {
@@ -51,6 +61,15 @@ function initApp() {
     $('btnAnalizar').addEventListener('click', analyzeCV);
     $('btnReset').addEventListener('click', resetAnalyzer);
     $('emailForm').addEventListener('submit', handleEmailSubmit);
+    $('btnSample').addEventListener('click', analyzeSample);
+    $('btnUploadOwn').addEventListener('click', resetAnalyzer);
+    $('btnPdf').addEventListener('click', downloadPdf);
+    $('btnShareLinkedin').addEventListener('click', shareOnLinkedin);
+    $('btnShareImage').addEventListener('click', downloadShareImage);
+    $('matchList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-position]');
+        if (btn) switchPosition(btn.dataset.position);
+    });
 }
 
 function setFile(file) {
@@ -94,16 +113,18 @@ async function analyzeCV() {
         if (text.trim().length < 50) {
             throw new Error('No pudimos leer texto en el archivo. Si es un PDF escaneado (una imagen), exportalo de nuevo desde Word o Google Docs.');
         }
-        const analysis = processAnalysis(text, positionKey, positionName);
-        lastAnalysis = analysis;
-        displayResults(analysis);
+        isSample = false;
+        lastText = text;
+        const analysis = runAnalysis(positionKey);
         track('cv_analizado', {
             puesto: positionName,
             puesto_id: positionKey,
+            origen: 'archivo',
             puntaje: analysis.finalScore,
             rango_puntaje: scoreRange(analysis.finalScore),
             requisitos_cumplidos: analysis.met.length,
             requisitos_faltantes: analysis.missing.length,
+            mejor_puesto_id: analysis.ranking[0]?.positionKey,
             tipo_archivo: fileType(selectedFile)
         });
     } catch (error) {
@@ -123,11 +144,46 @@ function readFile(file) {
 }
 
 // 4. PROCESAMIENTO
-function processAnalysis(text, positionKey, positionName) {
-    const analysis = { ...analyze(text, positionKey), positionName };
+/** Analiza lastText para un puesto, muestra el resultado y lo devuelve. */
+function runAnalysis(positionKey) {
+    const analysis = { ...analyze(lastText, positionKey), positionName: positionLabel(positionKey) };
     analysis.tips = buildTips(analysis);
-    saveHistory(analysis);
+    analysis.ranking = rankPositions(lastText, 3);
+    if (!isSample) saveHistory(analysis);
+    lastAnalysis = analysis;
+    displayResults(analysis);
     return analysis;
+}
+
+/** Muestra el resultado de un CV ficticio, sin subir nada. */
+function analyzeSample() {
+    hideError();
+    const select = $('positionSelect');
+    if (!select.value) select.value = 'FULL_STACK';
+    isSample = true;
+    lastText = SAMPLE_CV;
+    const analysis = runAnalysis(select.value);
+    track('cv_ejemplo_analizado', { puesto_id: analysis.positionKey, puntaje: analysis.finalScore });
+}
+
+/** Cambia el análisis a otro puesto sugerido, sin volver a subir el CV. */
+function switchPosition(positionKey) {
+    if (!lastText) return;
+    $('positionSelect').value = positionKey;
+    const analysis = runAnalysis(positionKey);
+    if (isSample) {
+        track('cv_ejemplo_analizado', { puesto_id: positionKey, puntaje: analysis.finalScore });
+        return;
+    }
+    track('cv_analizado', {
+        puesto: analysis.positionName,
+        puesto_id: positionKey,
+        origen: 'sugerido',
+        puntaje: analysis.finalScore,
+        rango_puntaje: scoreRange(analysis.finalScore),
+        requisitos_cumplidos: analysis.met.length,
+        requisitos_faltantes: analysis.missing.length
+    });
 }
 
 function saveHistory({ positionKey, finalScore }) {
@@ -262,7 +318,12 @@ function displayResults(res) {
             <p>${escapeHtml(t.text)}</p>
         </div>`).join('');
 
-    $('emailBlock').hidden = !canSendEmail();
+    $('sampleBanner').hidden = !isSample;
+    renderRanking(res);
+    $('shareBlock').hidden = isSample;
+    $('shareHint').hidden = true;
+
+    $('emailBlock').hidden = isSample || !canSendEmail();
     resetEmailForm();
     renderCaptcha('emailCaptcha');
 
@@ -275,16 +336,78 @@ function displayResults(res) {
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function renderRanking(res) {
+    const list = res.ranking || [];
+    $('matchBlock').hidden = list.length === 0;
+    const total = document.querySelectorAll('#positionSelect option[value]:not([value=""])').length;
+    $('matchNote').textContent = `Comparamos ${isSample ? 'el CV' : 'tu CV'} con los ${total} puestos`;
+    $('matchList').innerHTML = list.map((m, i) => {
+        const current = m.positionKey === res.positionKey;
+        return `
+        <li class="match ${current ? 'is-current' : ''}">
+            <span class="match-pos" aria-hidden="true">${i + 1}</span>
+            <span class="match-name">${escapeHtml(positionLabel(m.positionKey))}</span>
+            <span class="match-score">${m.skillsScore}% de requisitos</span>
+            ${current
+                ? '<span class="match-tag">Estás viendo este</span>'
+                : `<button type="button" class="btn btn-ghost btn-sm" data-position="${escapeHtml(m.positionKey)}">Ver análisis</button>`}
+        </li>`;
+    }).join('');
+}
+
 function resetAnalyzer() {
     track('analizar_otro');
     $('results').hidden = true;
     $('cvFile').value = '';
     setFile(null);
     lastAnalysis = null;
+    lastText = '';
+    isSample = false;
     $('analyzer').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// 7. EMAIL
+// 7. COMPARTIR Y DESCARGAR
+async function shareOnLinkedin() {
+    if (!lastAnalysis || isSample) return;
+    const text = buildShareText(lastAnalysis.finalScore, lastAnalysis.positionName);
+    // LinkedIn a veces ignora el texto precargado: lo copiamos por las dudas.
+    try {
+        await navigator.clipboard.writeText(text);
+        $('shareHint').hidden = false;
+    } catch { /* sin portapapeles, igual abrimos LinkedIn */ }
+    window.open(linkedinShareUrl(text), '_blank', 'noopener');
+    track('resultado_compartido', { canal: 'linkedin', puesto_id: lastAnalysis.positionKey, rango_puntaje: scoreRange(lastAnalysis.finalScore) });
+}
+
+async function downloadShareImage() {
+    if (!lastAnalysis || isSample) return;
+    const { finalScore, positionName, positionKey } = lastAnalysis;
+    const blob = await canvasToBlob(await drawShareCard(finalScore, positionName));
+    const filename = `cv-analyzer-${positionKey.toLowerCase()}-${finalScore}.png`;
+    const file = new File([blob], filename, { type: 'image/png' });
+    // En el celular, abrimos el menú de compartir del sistema; en la compu, se descarga.
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+        try {
+            await navigator.share({ files: [file], text: buildShareText(finalScore, positionName) });
+            track('resultado_compartido', { canal: 'nativo', puesto_id: positionKey, rango_puntaje: scoreRange(finalScore) });
+            return;
+        } catch { /* cancelado: seguimos con la descarga */ }
+    }
+    downloadBlob(blob, filename);
+    track('resultado_compartido', { canal: 'imagen', puesto_id: positionKey, rango_puntaje: scoreRange(finalScore) });
+}
+
+function downloadPdf() {
+    if (!lastAnalysis) return;
+    const original = document.title;
+    // El título del documento es el nombre que sugiere el navegador para el PDF.
+    document.title = `Informe CV Analyzer - ${lastAnalysis.positionName}`;
+    track('informe_descargado', { puesto_id: lastAnalysis.positionKey, ejemplo: isSample });
+    window.print();
+    setTimeout(() => { document.title = original; }, 500);
+}
+
+// 8. EMAIL
 function resetEmailForm() {
     $('userEmail').value = '';
     $('btnEmail').disabled = false;

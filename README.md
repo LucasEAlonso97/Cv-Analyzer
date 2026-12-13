@@ -15,7 +15,11 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **30 perfiles:** Full-Stack, Frontend, Backend, Mobile, Fintech, Forward Deployed Engineer, AI Engineer, Data Analyst, Data Scientist, Data Engineer, MLOps, Cloud, DevOps/SRE, Soporte IT, QA Automation, SDET, QA Manual, Product Manager, Product Owner, Project Manager, Analista Funcional, UX/UI, Scrum Master, Analista CRM, Consultor SAP y cinco de ciberseguridad: Analista SOC, Pentester, AppSec/DevSecOps, Cloud Security y GRC/Compliance.
 - **QA Automation y SDET por separado:** el SDET pesa más la programación, el diseño del framework de testing y la integración en CI/CD; el QA Automation, el uso de herramientas y el diseño de casos.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
-- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto, `puesto_id` (identificador fijo, no cambia si se renombra el puesto) y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
+- **¿Para qué puesto sos más compatible?:** el CV se compara con todos los puestos y se muestran los 3 donde mejor encaja; con un clic se ve el análisis de cada uno sin volver a subirlo.
+- **Compartir el resultado:** botón para LinkedIn (texto listo para publicar) e imagen descargable con el puntaje y el puesto. No se comparte nada del CV.
+- **CV de ejemplo:** se puede probar la herramienta sin subir nada, con un CV ficticio.
+- **Informe en PDF:** se descarga con el diálogo de impresión del navegador, sin enviar datos a ningún lado.
+- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto, `origen` (archivo o sugerido), `puesto_id` (identificador fijo, no cambia si se renombra el puesto) y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
 - **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.
 
 ## Cómo se calcula el puntaje

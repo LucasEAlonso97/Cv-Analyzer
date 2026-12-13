@@ -163,3 +163,22 @@ function dedupe(list) {
         return true;
     });
 }
+
+/**
+ * Compara el CV contra todos los puestos y devuelve los que mejor encajan.
+ * Ordena por porcentaje de requisitos (la estructura es igual para todos los
+ * puestos) y, a igualdad, por cantidad de requisitos clave cumplidos.
+ */
+export function rankPositions(rawText, limit = 3) {
+    const has = createMatcher(rawText);
+    return Object.keys(ROLE_REQUIREMENTS)
+        .map(positionKey => {
+            const requirements = evaluateRequirements(has, positionKey);
+            const total = requirements.reduce((s, r) => s + r.weight, 0);
+            const earned = requirements.filter(r => r.met).reduce((s, r) => s + r.weight, 0);
+            const keyMet = requirements.filter(r => r.met && r.weight === 3).length;
+            return { positionKey, skillsScore: total ? Math.round((earned / total) * 100) : 0, keyMet };
+        })
+        .sort((a, b) => (b.skillsScore - a.skillsScore) || (b.keyMet - a.keyMet))
+        .slice(0, limit);
+}
