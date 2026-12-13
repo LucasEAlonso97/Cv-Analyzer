@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 25);
+    assert.equal(keys.length, 30);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -127,4 +127,17 @@ test('Forward Deployed Engineer pide trabajo con clientes además de programar',
     assert.equal(clave(soloDev), 2);
     assert.equal(clave(fde), 3);
     assert.ok(reqs(fde).find(r => r.name === 'IA aplicada (LLMs)').met);
+});
+
+test('los puestos de CRM, SAP, IA y gestión reconocen su vocabulario', () => {
+    const met = (cv, role, name) => evaluateRequirements(createMatcher(cv), role).find(r => r.name === name).met;
+    assert.ok(met('Analista CRM: automatizaciones con Deluge en Zoho CRM', 'CRM', 'Personalización y automatización del CRM'));
+    assert.ok(met('Consultor SAP FICO en S/4HANA', 'SAP', 'Módulos de SAP'));
+    assert.ok(met('Desarrollos en ABAP OO y Fiori', 'SAP', 'Desarrollo SAP'));
+    assert.ok(met('Construí un sistema RAG con pgvector', 'AI_ENGINEER', 'RAG y búsqueda semántica'));
+    assert.ok(met('Certificación PMP', 'PROJECT_MANAGER', 'Certificaciones de gestión'));
+    // "PM" de la hora o de Product Manager no debe contar como el módulo SAP PM
+    assert.ok(!met('Reuniones a las 5 PM con el PM del equipo', 'SAP', 'Módulos de SAP'));
+    // "monday" o "primavera" como palabras comunes no cuentan como herramientas
+    assert.ok(!met('Entré en primavera, el monday meeting', 'PROJECT_MANAGER', 'Herramientas de gestión'));
 });

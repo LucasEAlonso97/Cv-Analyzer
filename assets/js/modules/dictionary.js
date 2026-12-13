@@ -165,6 +165,39 @@ const G = {
     appliedAi: { name: 'IA aplicada (LLMs)', terms: ['LLM', 'LLMs', 'RAG', 'agentes', 'agents', 'AI agents', 'agentes de IA', 'prompt engineering', 'OpenAI', 'Claude', 'Anthropic', 'LangChain', 'LlamaIndex', 'embeddings', 'vector database', 'base de datos vectorial', 'pgvector', 'Pinecone', 'fine-tuning', 'evals', 'IA generativa', 'generative AI', 'GenAI'] },
     onsite: { name: 'Trabajo en sitio y comunicación', terms: ['on-site', 'onsite', 'en sitio', 'viajes', 'travel', 'disponibilidad para viajar', 'presentaciones', 'presentations', 'workshops', 'talleres', 'capacitaciones', 'training', 'documentación', 'documentation'] },
 
+    // ---------- AI Engineer ----------
+    llmApis: { name: 'Modelos y APIs de LLM', terms: ['LLM', 'LLMs', 'OpenAI', 'OpenAI API', 'GPT-4', 'Anthropic', 'Claude', 'Gemini', 'Azure OpenAI', 'Bedrock', 'Amazon Bedrock', 'Vertex AI', 'Hugging Face', 'Llama 3', 'LLaMA', 'Mistral', 'Ollama', 'modelos de lenguaje', 'language models'] },
+    rag: { name: 'RAG y búsqueda semántica', terms: ['RAG', 'retrieval-augmented generation', 'retrieval augmented generation', 'embeddings', 'vector database', 'vector databases', 'base de datos vectorial', 'bases de datos vectoriales', 'pgvector', 'Pinecone', 'Weaviate', 'Qdrant', 'Chroma', 'ChromaDB', 'FAISS', 'Milvus', 'LlamaIndex', 'búsqueda semántica', 'semantic search', 'reranking', 'chunking'] },
+    aiAgents: { name: 'Agentes y tool calling', terms: ['agentes', 'agentes de IA', 'AI agents', 'agents', 'agentic', 'tool calling', 'tool use', 'function calling', 'LangChain', 'LangGraph', 'CrewAI', 'AutoGen', 'MCP', 'Model Context Protocol', 'multi-agent', 'multiagente', 'Agents SDK'] },
+    llmEvals: { name: 'Evals y calidad de LLMs', terms: ['evals', 'evaluación de LLMs', 'LLM evaluation', 'guardrails', 'LangSmith', 'Langfuse', 'Arize', 'Phoenix', 'Ragas', 'DeepEval', 'observabilidad de LLMs', 'LLM observability', 'alucinaciones', 'hallucinations', 'red teaming', 'prompt engineering', 'ingeniería de prompts', 'prompt injection'] },
+    fineTuning: { name: 'Fine-tuning', terms: ['fine-tuning', 'fine tuning', 'finetuning', 'LoRA', 'QLoRA', 'PEFT', 'RLHF', 'DPO', 'ajuste fino', 'instruction tuning', 'destilación', 'distillation'] },
+
+    // ---------- CRM ----------
+    crmPlatforms: { name: 'Plataformas CRM', terms: ['CRM', 'Salesforce', 'HubSpot', 'Zoho', 'Zoho CRM', 'Zoho One', 'Dynamics 365', 'Microsoft Dynamics', 'Pipedrive', 'Odoo', 'SugarCRM', 'Freshsales', 'Kommo', 'Bitrix24', 'Zendesk Sell', 'Creatio'] },
+    crmCustomization: { name: 'Personalización y automatización del CRM', terms: ['Apex', 'Visualforce', 'Lightning Web Components', 'LWC', 'Salesforce Flow', 'Flow Builder', 'Process Builder', 'SOQL', 'Deluge', 'Zoho Creator', 'Zoho Flow', 'Blueprint', 'HubL', 'HubSpot Workflows', 'workflows de CRM', 'automatización de procesos', 'process automation', 'campos personalizados', 'custom fields', 'objetos personalizados', 'custom objects', 'layouts', 'validation rules', 'reglas de validación'] },
+    crmProcesses: { name: 'Procesos comerciales', terms: ['pipeline de ventas', 'sales pipeline', 'embudo de ventas', 'sales funnel', 'funnel', 'leads', 'gestión de leads', 'lead scoring', 'oportunidades', 'opportunities', 'ciclo de ventas', 'sales cycle', 'gestión de clientes', 'customer management', 'marketing automation', 'automatización de marketing', 'email marketing', 'segmentación', 'segmentation', 'postventa', 'customer success'] },
+    crmCerts: { name: 'Certificaciones de CRM', terms: ['Salesforce Certified', 'Salesforce Administrator', 'Salesforce Admin', 'Platform Developer', 'Platform App Builder', 'Trailhead', 'HubSpot Certified', 'certificación HubSpot', 'HubSpot Academy', 'Zoho Certified', 'certificación Zoho', 'Dynamics 365 Certified'] },
+    dataMigration: { name: 'Migración y calidad de datos', terms: ['migración de datos', 'data migration', 'importación de datos', 'data import', 'limpieza de datos', 'data cleansing', 'data cleaning', 'deduplicación', 'deduplication', 'Data Loader', 'Data Import Wizard', 'normalización de datos', 'calidad de datos', 'data quality'] },
+
+    // ---------- SAP ----------
+    sapCore: { name: 'SAP', terms: ['SAP', 'SAP S/4HANA', 'S/4HANA', 'S4HANA', 'SAP ECC', 'SAP R/3', 'SAP ERP', 'SAP HANA', 'HANA'] },
+    sapModules: { name: 'Módulos de SAP', terms: ['SAP FI', 'SAP CO', 'SAP FICO', 'SAP FI/CO', 'FI-CO', 'FI/CO', 'FICO', 'SAP MM', 'SAP SD', 'SAP PP', 'SAP PM', 'SAP QM', 'SAP WM', 'SAP EWM', 'SAP HCM', 'SAP HR', 'SuccessFactors', 'SAP Ariba', 'Ariba', 'SAP BW', 'BW/4HANA', 'SAP Basis', 'SAP TM', 'SAP CRM', 'SAP IBP'] },
+    sapTech: { name: 'Desarrollo SAP', terms: ['ABAP', 'ABAP OO', 'ABAP Objects', 'Fiori', 'SAP Fiori', 'SAPUI5', 'UI5', 'CDS Views', 'CDS', 'OData', 'BAPI', 'BAPIs', 'BAdI', 'BAdIs', 'user exits', 'IDoc', 'IDocs', 'RFC', 'Smartforms', 'Adobe Forms', 'SAP BTP', 'SAP PI/PO', 'SAP CPI', 'SAP Integration Suite', 'RAP', 'ABAP RESTful'] },
+    erpProcesses: { name: 'Procesos de negocio (ERP)', terms: ['order to cash', 'procure to pay', 'record to report', 'OTC', 'O2C', 'P2P', 'R2R', 'cadena de suministro', 'supply chain', 'logística', 'logistics', 'compras', 'procurement', 'facturación', 'billing', 'contabilidad', 'accounting', 'cuentas a pagar', 'cuentas a cobrar', 'accounts payable', 'accounts receivable', 'inventario', 'inventory', 'producción', 'manufacturing', 'tesorería', 'treasury'] },
+    erpProjects: { name: 'Implementaciones y soporte', terms: ['implementación', 'implementaciones', 'implementation', 'rollout', 'roll-out', 'go-live', 'go live', 'puesta en marcha', 'SAP Activate', 'ASAP', 'blueprint', 'fit-gap', 'fit to standard', 'cutover', 'migración a S/4HANA', 'conversión a S/4HANA', 'AMS', 'soporte funcional', 'functional support', 'customizing', 'parametrización', 'configuración de módulos'] },
+    sapCerts: { name: 'Certificaciones SAP', terms: ['SAP Certified', 'certificación SAP', 'certificado SAP', 'SAP Certified Application Associate', 'SAP Certified Development Associate', 'SAP Learning Hub'] },
+
+    // ---------- Product Owner ----------
+    poCerts: { name: 'Certificaciones de Product Owner', terms: ['PSPO', 'PSPO I', 'CSPO', 'Professional Scrum Product Owner', 'Certified Scrum Product Owner', 'SAFe POPM', 'Product Owner certificado', 'A-CSPO'] },
+
+    // ---------- Project Manager ----------
+    pmCore: { name: 'Gestión de proyectos', terms: ['gestión de proyectos', 'project management', 'planificación de proyectos', 'project planning', 'cronograma', 'cronogramas', 'project schedule', 'Gantt', 'diagrama de Gantt', 'ruta crítica', 'critical path', 'hitos', 'milestones', 'entregables', 'deliverables', 'gestión del alcance', 'scope management', 'WBS', 'EDT', 'PMO', 'portfolio management', 'gestión de portafolio'] },
+    pmBudget: { name: 'Presupuesto y costos', terms: ['presupuesto', 'presupuestos', 'budget', 'budgets', 'budgeting', 'control de costos', 'gestión de costos', 'cost control', 'cost management', 'forecast', 'forecasting', 'valor ganado', 'earned value', 'EVM', 'ROI', 'business case'] },
+    pmTools: { name: 'Herramientas de gestión', terms: ['MS Project', 'Microsoft Project', 'Project Online', 'Jira', 'Asana', 'monday.com', 'Smartsheet', 'Wrike', 'ClickUp', 'Trello', 'Primavera P6', 'Notion', 'Azure DevOps', 'Planner', 'Microsoft Planner'] },
+    pmMethods: { name: 'Metodologías de gestión', terms: ['PMBOK', 'PMI', 'PRINCE2', 'Waterfall', 'cascada', 'metodología híbrida', 'hybrid', 'Scrum', 'Kanban', 'metodologías ágiles', 'Agile', 'Lean', 'Six Sigma'] },
+    pmCerts: { name: 'Certificaciones de gestión', terms: ['PMP', 'CAPM', 'PMI-ACP', 'PRINCE2 Foundation', 'PRINCE2 Practitioner', 'Google Project Management', 'IPMA', 'PgMP'] },
+    statusReporting: { name: 'Seguimiento y reportes de avance', terms: ['reportes de avance', 'informes de avance', 'status report', 'status reports', 'informes de estado', 'reporting a dirección', 'executive reporting', 'comité de dirección', 'steering committee', 'seguimiento de proyectos', 'project tracking', 'KPIs del proyecto', 'lecciones aprendidas', 'lessons learned'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -215,6 +248,31 @@ export const ROLE_REQUIREMENTS = {
         req(G.testDesign, 3), req(G.testTypes, 3),
         req(G.bugReporting, 2), req(G.testMgmt, 2), req(G.agile, 2),
         req(G.apiTesting, 1), req(G.sql, 1), req(G.a11yResponsive, 1), req(G.mobile, 1)
+    ],
+    AI_ENGINEER: [
+        req(G.fdeLang, 3), req(G.llmApis, 3), req(G.rag, 3),
+        req(G.aiAgents, 2), req(G.llmEvals, 2), req(G.apis, 2), req(G.git, 2),
+        req(G.backendFw, 1), req(G.cloud, 1), req(G.containers, 1), req(G.fineTuning, 1)
+    ],
+    CRM: [
+        req(G.crmPlatforms, 3), req(G.crmCustomization, 3),
+        req(G.crmProcesses, 2), req(G.integrations, 2), req(G.dataBasic, 2),
+        req(G.crmCerts, 1), req(G.dataMigration, 1), req(G.stakeholders, 1), req(G.docTools, 1)
+    ],
+    SAP: [
+        req(G.sapCore, 3), req(G.sapModules, 3),
+        req(G.erpProcesses, 2), req(G.erpProjects, 2), req(G.sapTech, 2), req(G.stakeholders, 2),
+        req(G.sapCerts, 1), req(G.uat, 1), req(G.sql, 1)
+    ],
+    PRODUCT_OWNER: [
+        req(G.backlog, 3), req(G.scrum, 3),
+        req(G.stakeholders, 2), req(G.strategy, 2), req(G.uat, 2),
+        req(G.poCerts, 1), req(G.metrics, 1), req(G.discovery, 1), req(G.docTools, 1)
+    ],
+    PROJECT_MANAGER: [
+        req(G.pmCore, 3), req(G.stakeholders, 3),
+        req(G.pmBudget, 2), req(G.riskMgmt, 2), req(G.pmMethods, 2), req(G.pmTools, 2), req(G.statusReporting, 2),
+        req(G.pmCerts, 1), req(G.dataBasic, 1)
     ],
     // ---------- Ciberseguridad ----------
     SOC_ANALYST: [
