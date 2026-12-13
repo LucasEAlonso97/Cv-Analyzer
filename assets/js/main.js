@@ -76,8 +76,13 @@ async function analyzeCV() {
     hideError();
     const positionSelect = $('positionSelect');
     const positionKey = positionSelect.value;
-    const positionName = positionSelect.options[positionSelect.selectedIndex].text;
+    const positionName = positionKey ? positionSelect.options[positionSelect.selectedIndex].text : '';
 
+    if (!positionKey) {
+        showError('Elegí el puesto al que apuntás para analizar tu CV.');
+        positionSelect.focus();
+        return;
+    }
     if (!selectedFile) {
         showError('Elegí tu CV en PDF o Word para analizarlo.');
         return;
@@ -94,6 +99,7 @@ async function analyzeCV() {
         displayResults(analysis);
         track('cv_analizado', {
             puesto: positionName,
+            puesto_id: positionKey,
             puntaje: analysis.finalScore,
             rango_puntaje: scoreRange(analysis.finalScore),
             requisitos_cumplidos: analysis.met.length,
@@ -102,7 +108,7 @@ async function analyzeCV() {
         });
     } catch (error) {
         console.error('Error en el análisis:', error);
-        track('error_analisis', { puesto: positionName, tipo_archivo: fileType(selectedFile) });
+        track('error_analisis', { puesto: positionName, puesto_id: positionKey, tipo_archivo: fileType(selectedFile) });
         showError(error.message || 'Hubo un error al procesar el archivo.');
     } finally {
         setLoading(false);
@@ -315,7 +321,7 @@ async function handleEmailSubmit(e) {
 
     try {
         await sendReport(email, lastAnalysis, captchaToken);
-        track('informe_enviado', { puesto: lastAnalysis.positionName, rango_puntaje: scoreRange(lastAnalysis.finalScore) });
+        track('informe_enviado', { puesto: lastAnalysis.positionName, puesto_id: lastAnalysis.positionKey, rango_puntaje: scoreRange(lastAnalysis.finalScore) });
         setEmailStatus(`Listo, te enviamos el informe a ${email}. Si no lo ves en unos minutos, revisá spam.`, 'ok');
         btn.textContent = 'Enviado ✓';
     } catch (error) {

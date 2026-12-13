@@ -15,7 +15,7 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **25 perfiles:** Full-Stack, Frontend, Backend, Mobile, Fintech, Forward Deployed Engineer, Data Analyst, Data Scientist, Data Engineer, MLOps, Cloud, DevOps/SRE, Soporte IT, QA Automation, SDET, QA Manual, Product Manager, Analista Funcional, UX/UI, Scrum Master y cinco de ciberseguridad: Analista SOC, Pentester, AppSec/DevSecOps, Cloud Security y GRC/Compliance.
 - **QA Automation y SDET por separado:** el SDET pesa más la programación, el diseño del framework de testing y la integración en CI/CD; el QA Automation, el uso de herramientas y el diseño de casos.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
-- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
+- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto, `puesto_id` (identificador fijo, no cambia si se renombra el puesto) y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
 - **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.
 
 ## Cómo se calcula el puntaje

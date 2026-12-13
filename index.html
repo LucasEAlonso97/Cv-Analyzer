@@ -45,9 +45,10 @@
                 <div class="step">
                     <label class="step-label" for="positionSelect"><span class="step-num">1</span>Puesto al que apuntás</label>
                     <div class="select-wrap">
-                        <select id="positionSelect">
+                        <select id="positionSelect" required>
+                            <option value="" selected disabled>Elegí tu puesto…</option>
                             <optgroup label="Desarrollo de software">
-                                <option value="FULL_STACK" selected>Desarrollador Full-Stack</option>
+                                <option value="FULL_STACK">Desarrollador Full-Stack</option>
                                 <option value="FRONTEND">Desarrollador Frontend</option>
                                 <option value="BACKEND">Desarrollador Backend</option>
                                 <option value="MOBILE">Desarrollador Mobile (iOS / Android)</option>
