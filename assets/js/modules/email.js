@@ -16,9 +16,18 @@ const captchaReady = () => typeof window.grecaptcha !== 'undefined' && typeof wi
  * Dibuja el reCAPTCHA v2 en el contenedor (una sola vez).
  * Si el script de Google todavía no cargó, reintenta en un momento.
  */
+const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js?render=explicit&hl=es';
+
 export function renderCaptcha(containerId) {
     if (!canSendEmail()) return;
     if (!captchaReady()) {
+        // Se carga recién al mostrar el resultado, no al abrir la página.
+        if (!document.querySelector(`script[src="${RECAPTCHA_SRC}"]`)) {
+            const s = document.createElement('script');
+            s.src = RECAPTCHA_SRC;
+            s.async = true;
+            document.head.appendChild(s);
+        }
         setTimeout(() => renderCaptcha(containerId), 300);
         return;
     }

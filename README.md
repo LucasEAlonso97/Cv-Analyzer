@@ -19,7 +19,8 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **Compartir el resultado:** botón para LinkedIn (texto listo para publicar) e imagen descargable con el puntaje y el puesto. No se comparte nada del CV.
 - **CV de ejemplo:** se puede probar la herramienta sin subir nada, con un CV ficticio.
 - **Informe en PDF:** se descarga con el diálogo de impresión del navegador, sin enviar datos a ningún lado.
-- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto, `origen` (archivo o sugerido), `puesto_id` (identificador fijo, no cambia si se renombra el puesto) y rango de puntaje, `informe_enviado`, `error_analisis`). Nunca el contenido del CV, el nombre del archivo ni el email.
+- **Pensado para el celular:** se puede pegar el texto del CV en lugar de subir el archivo. Si la página se abre dentro de LinkedIn, Instagram u otra app, avisa y ofrece abrirla en Chrome. Si el teléfono cierra la pestaña mientras se elige el archivo (pasa en Android con poca memoria), al volver lo detecta y propone pegar el texto. Los lectores de PDF y Word y el reCAPTCHA se cargan recién cuando hacen falta.
+- **Estadísticas anónimas:** Google Analytics 4 registra visitas y eventos de uso (`cv_analizado` con puesto, `origen` (archivo, texto o sugerido), `navegador` (normal o app como LinkedIn), `puesto_id` (identificador fijo, no cambia si se renombra el puesto) y rango de puntaje, `informe_enviado`, `error_analisis`, `navegador_en_app`, `recarga_al_elegir_archivo`). Nunca el contenido del CV, el nombre del archivo ni el email.
 - **Testeado:** la lógica del análisis está separada del DOM y tiene tests con `node:test`.
 
 ## Cómo se calcula el puntaje

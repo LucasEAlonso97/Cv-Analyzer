@@ -153,3 +153,19 @@ test('el ranking ordena los puestos y "clientes" suelto no convierte a un dev en
     const soc = rankPositions('Analista SOC. Splunk, Microsoft Sentinel, triage de alertas, respuesta a incidentes, análisis de logs, MITRE ATT&CK, firewalls, Windows.', 1);
     assert.equal(soc[0].positionKey, 'SOC_ANALYST');
 });
+
+test('detecta los navegadores dentro de apps', async () => {
+    const { detectInAppBrowser, chromeIntentUrl } = await import('../assets/js/modules/env.js');
+    const linkedinAndroid = 'Mozilla/5.0 (Linux; Android 13; SM-A135M Build/TP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0 Mobile Safari/537.36 [LinkedInApp]/9.29.1234';
+    const linkedinIOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [LinkedInApp]/9.29.1234';
+    const instagram = 'Mozilla/5.0 (Linux; Android 12; wv) AppleWebKit/537.36 Chrome/119.0 Mobile Safari/537.36 Instagram 312.0.0.0 Android';
+    const chromeAndroid = 'Mozilla/5.0 (Linux; Android 13; SM-A135M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
+    const desktop = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+    assert.equal(detectInAppBrowser(linkedinAndroid), 'LinkedIn');
+    assert.equal(detectInAppBrowser(linkedinIOS), 'LinkedIn');
+    assert.equal(detectInAppBrowser(instagram), 'Instagram');
+    assert.equal(detectInAppBrowser(chromeAndroid), null);
+    assert.equal(detectInAppBrowser(desktop), null);
+    const intent = chromeIntentUrl('https://lucasealonso97.github.io/Cv-Analyzer/?utm=li');
+    assert.ok(intent.startsWith('intent://lucasealonso97.github.io/Cv-Analyzer/?utm=li#Intent;scheme=https;package=com.android.chrome;'));
+});

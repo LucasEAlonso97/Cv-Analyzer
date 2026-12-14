@@ -43,7 +43,7 @@
         <section class="hero container">
             <p class="pill"><span class="pill-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Tu CV no sale de tu navegador</p>
             <h1>¿Tu CV pasa el <span class="accent">filtro ATS</span>?</h1>
-            <p class="lead">Elegí el puesto, subí tu CV en PDF o Word y en segundos ves qué requisitos del puesto cubrís, cuáles te faltan y qué mejorar para pasar los filtros de selección.</p>
+            <p class="lead">Elegí el puesto, subí tu CV en PDF o Word (o pegá el texto) y en segundos ves qué requisitos del puesto cubrís, cuáles te faltan y qué mejorar para pasar los filtros de selección.</p>
         </section>
 
         <section class="container">
@@ -102,7 +102,14 @@
                 </div>
 
                 <div class="step">
-                    <span class="step-label" id="fileLabel"><span class="step-num">2</span>Tu CV</span>
+                    <div class="step-row">
+                        <span class="step-label" id="fileLabel"><span class="step-num">2</span>Tu CV</span>
+                        <div class="mode-switch" role="tablist" aria-label="Cómo cargar tu CV">
+                            <button type="button" role="tab" class="mode-btn" id="modeFile" aria-selected="true" aria-controls="dropzone">Subir archivo</button>
+                            <button type="button" role="tab" class="mode-btn" id="modeText" aria-selected="false" aria-controls="pasteBox">Pegar texto</button>
+                        </div>
+                    </div>
+                    <div class="notice" id="appNotice" role="status" hidden></div>
                     <label class="dropzone" id="dropzone" for="cvFile" aria-labelledby="fileLabel">
                         <input type="file" id="cvFile" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
                         <span class="dz-icon" aria-hidden="true">
@@ -111,6 +118,11 @@
                         <span class="dz-text" id="fileNameDisplay"><strong>Arrastrá tu CV acá</strong> o hacé clic para elegirlo</span>
                         <span class="dz-hint">PDF o DOCX</span>
                     </label>
+                    <div class="paste-box" id="pasteBox" hidden>
+                        <label class="sr-only" for="cvText">Texto de tu CV</label>
+                        <textarea id="cvText" rows="9" spellcheck="false" placeholder="Abrí tu CV en Word, Google Docs o el PDF, seleccioná todo, copialo y pegalo acá."></textarea>
+                        <span class="dz-hint">El texto se analiza en tu navegador y no se envía a ningún lado.</span>
+                    </div>
                 </div>
 
                 <button id="btnAnalizar" class="btn btn-primary btn-block" type="button">Analizar CV</button>
@@ -239,10 +251,9 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://unpkg.com/mammoth@1.4.15/mammoth.browser.min.js"></script>
+    <!-- Los lectores de PDF y Word y el reCAPTCHA se cargan recién cuando hacen falta,
+         así la página ocupa menos memoria en el celular. -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=explicit&hl=es" async defer></script>
     <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -3,11 +3,15 @@ import { SAMPLE_CV } from './modules/sample.js';
 import { buildShareText, linkedinShareUrl, drawShareCard, canvasToBlob, downloadBlob } from './modules/share.js';
 import { canSendEmail, sendReport, renderCaptcha, getCaptchaToken, resetCaptcha } from './modules/email.js';
 import { track, scoreRange } from './modules/tracking.js';
+import { detectInAppBrowser, isAndroid, isIOS, chromeIntentUrl, loadScript, markPickerOpen, clearPickerMark, consumePickerReload } from './modules/env.js';
 import { formatDate, getScoreColor, escapeHtml, isValidEmail } from './utils.js';
 
 // 1. CONFIGURACIÓN
 const FECHA_LIMITE = new Date('2030-01-01');
+const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js';
 const PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+const DOCX_LIB = 'https://unpkg.com/mammoth@1.4.15/mammoth.browser.min.js';
+const MIN_TEXT = 50;
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 const $ = (id) => document.getElementById(id);
@@ -16,6 +20,8 @@ let selectedFile = null;
 let lastAnalysis = null;
 let lastText = '';        // solo en memoria, para comparar contra otros puestos
 let isSample = false;
+let inputMode = 'file';   // 'file' | 'text'
+const inAppBrowser = detectInAppBrowser();
 
 /** Nombre visible de cada puesto, tomado del selector. */
 const positionLabel = (key) => {
@@ -37,16 +43,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initApp() {
-    if (typeof pdfjsLib !== 'undefined') {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER;
-    } else {
-        console.error('Librería PDF.js no detectada');
-    }
-
     const fileInput = $('cvFile');
     const dropzone = $('dropzone');
 
-    fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
+    // Si el teléfono cierra la pestaña mientras el selector está abierto, al volver
+    // la página se recarga con esta marca puesta (ver env.js).
+    fileInput.addEventListener('click', markPickerOpen);
+    fileInput.addEventListener('cancel', clearPickerMark);
+    fileInput.addEventListener('change', (e) => {
+        clearPickerMark();
+        setFile(e.target.files[0]);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') setTimeout(clearPickerMark, 2000);
+    });
+
+    $('modeFile').addEventListener('click', () => setInputMode('file'));
+    $('modeText').addEventListener('click', () => setInputMode('text'));
+    $('appNotice').addEventListener('click', (e) => {
+        if (e.target.closest('[data-action="paste"]')) setInputMode('text', true);
+        if (e.target.closest('[data-action="chrome"]')) track('abrir_en_chrome', { navegador: inAppBrowser || 'normal' });
+    });
 
     ['dragenter', 'dragover'].forEach(evt => dropzone.addEventListener(evt, (e) => {
         e.preventDefault();
@@ -70,6 +87,50 @@ function initApp() {
         const btn = e.target.closest('[data-position]');
         if (btn) switchPosition(btn.dataset.position);
     });
+
+    setupMobileHelp();
+}
+
+/** Avisos para el celular: navegador dentro de una app o pestaña recargada al elegir el archivo. */
+function setupMobileHelp() {
+    const notice = $('appNotice');
+    const pasteBtn = '<button type="button" class="btn btn-ghost btn-sm" data-action="paste">Pegar el texto</button>';
+
+    if (consumePickerReload()) {
+        notice.innerHTML = `<p><strong>Parece que tu teléfono cerró la página mientras elegías el archivo</strong> (pasa cuando tiene poca memoria libre). Pegá el texto de tu CV y lo analizamos igual.</p>`;
+        notice.hidden = false;
+        setInputMode('text');
+        requestAnimationFrame(() => $('analyzer').scrollIntoView({ block: 'start' }));
+        track('recarga_al_elegir_archivo', { navegador: inAppBrowser || 'normal' });
+        return;
+    }
+
+    if (!inAppBrowser) return;
+    track('navegador_en_app', { navegador: inAppBrowser });
+
+    const appName = inAppBrowser === 'WebView' ? 'una app' : inAppBrowser;
+    let actions = pasteBtn;
+    let how = '';
+    if (isAndroid()) {
+        actions = `<a class="btn btn-primary btn-sm" href="${escapeHtml(chromeIntentUrl())}" data-action="chrome">Abrir en Chrome</a>` + pasteBtn;
+    } else if (isIOS()) {
+        how = ' Tocá <strong>···</strong> y elegí <strong>"Abrir en el navegador"</strong>, o';
+    }
+    notice.innerHTML = `
+        <p>Estás en el navegador de ${escapeHtml(appName)}. Ahí subir archivos a veces falla en el celular.${how || ' Para evitarlo, abrilo en Chrome o'} pegá el texto de tu CV.</p>
+        <div class="notice-actions">${actions}</div>`;
+    notice.hidden = false;
+}
+
+function setInputMode(mode, focus = false) {
+    inputMode = mode;
+    const isText = mode === 'text';
+    $('modeFile').setAttribute('aria-selected', String(!isText));
+    $('modeText').setAttribute('aria-selected', String(isText));
+    $('dropzone').hidden = isText;
+    $('pasteBox').hidden = !isText;
+    hideError();
+    if (isText && focus) $('cvText').focus();
 }
 
 function setFile(file) {
@@ -102,16 +163,24 @@ async function analyzeCV() {
         positionSelect.focus();
         return;
     }
-    if (!selectedFile) {
-        showError('Elegí tu CV en PDF o Word para analizarlo.');
+    const fromText = inputMode === 'text';
+    const pasted = $('cvText').value;
+    if (fromText && pasted.trim().length < MIN_TEXT) {
+        showError('Pegá el texto completo de tu CV para analizarlo.');
+        $('cvText').focus();
         return;
     }
+    if (!fromText && !selectedFile) {
+        showError('Elegí tu CV en PDF o Word para analizarlo, o tocá "Pegar texto".');
+        return;
+    }
+    const sourceType = fromText ? 'texto' : fileType(selectedFile);
 
     setLoading(true);
     try {
-        const text = await readFile(selectedFile);
-        if (text.trim().length < 50) {
-            throw new Error('No pudimos leer texto en el archivo. Si es un PDF escaneado (una imagen), exportalo de nuevo desde Word o Google Docs.');
+        const text = fromText ? pasted : await readFile(selectedFile);
+        if (text.trim().length < MIN_TEXT) {
+            throw new Error('No pudimos leer texto en el archivo. Si es un PDF escaneado (una imagen), exportalo de nuevo desde Word o Google Docs, o tocá "Pegar texto".');
         }
         isSample = false;
         lastText = text;
@@ -119,17 +188,18 @@ async function analyzeCV() {
         track('cv_analizado', {
             puesto: positionName,
             puesto_id: positionKey,
-            origen: 'archivo',
+            origen: fromText ? 'texto' : 'archivo',
+            navegador: inAppBrowser || 'normal',
             puntaje: analysis.finalScore,
             rango_puntaje: scoreRange(analysis.finalScore),
             requisitos_cumplidos: analysis.met.length,
             requisitos_faltantes: analysis.missing.length,
             mejor_puesto_id: analysis.ranking[0]?.positionKey,
-            tipo_archivo: fileType(selectedFile)
+            tipo_archivo: sourceType
         });
     } catch (error) {
         console.error('Error en el análisis:', error);
-        track('error_analisis', { puesto: positionName, puesto_id: positionKey, tipo_archivo: fileType(selectedFile) });
+        track('error_analisis', { puesto: positionName, puesto_id: positionKey, tipo_archivo: sourceType, navegador: inAppBrowser || 'normal' });
         showError(error.message || 'Hubo un error al procesar el archivo.');
     } finally {
         setLoading(false);
@@ -197,12 +267,14 @@ function saveHistory({ positionKey, finalScore }) {
 }
 
 // 5. EXTRACCIÓN DE TEXTO
-function readPDF(file) {
+async function readPDF(file) {
+    try {
+        await loadScript(PDF_LIB);
+        pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER;
+    } catch {
+        throw new Error('No se pudo cargar el lector de PDF. Revisá tu conexión y volvé a intentar, o tocá "Pegar texto".');
+    }
     return new Promise((resolve, reject) => {
-        if (typeof pdfjsLib === 'undefined') {
-            reject(new Error('No se pudo cargar el lector de PDF. Revisá tu conexión y recargá la página.'));
-            return;
-        }
         const reader = new FileReader();
         reader.onload = async function () {
             try {
@@ -223,12 +295,13 @@ function readPDF(file) {
     });
 }
 
-function readDOCX(file) {
+async function readDOCX(file) {
+    try {
+        await loadScript(DOCX_LIB);
+    } catch {
+        throw new Error('No se pudo cargar el lector de Word. Revisá tu conexión y volvé a intentar, o tocá "Pegar texto".');
+    }
     return new Promise((resolve, reject) => {
-        if (typeof mammoth === 'undefined') {
-            reject(new Error('No se pudo cargar el lector de Word. Revisá tu conexión y recargá la página.'));
-            return;
-        }
         const reader = new FileReader();
         reader.onload = (e) => {
             mammoth.extractRawText({ arrayBuffer: e.target.result })
