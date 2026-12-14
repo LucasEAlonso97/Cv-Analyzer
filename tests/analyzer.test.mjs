@@ -1,7 +1,7 @@
 // Ejecutar con: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, createMatcher, evaluateRequirements } from '../assets/js/modules/analyzer.js';
+import { analyze, buildTips, createMatcher, evaluateRequirements } from '../assets/js/modules/analyzer.js';
 import { normalizeText } from '../assets/js/utils.js';
 
 const req = (result, name) => result.requirements.find(r => r.name === name);
@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 30);
+    assert.equal(keys.length, 32);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -168,4 +168,22 @@ test('detecta los navegadores dentro de apps', async () => {
     assert.equal(detectInAppBrowser(desktop), null);
     const intent = chromeIntentUrl('https://lucasealonso97.github.io/Cv-Analyzer/?utm=li');
     assert.ok(intent.startsWith('intent://lucasealonso97.github.io/Cv-Analyzer/?utm=li#Intent;scheme=https;package=com.android.chrome;'));
+});
+
+test('los puestos de RRHH reconocen su vocabulario y no se cuelan en CVs de desarrollo', async () => {
+    const { rankPositions } = await import('../assets/js/modules/analyzer.js');
+    const { SAMPLE_CV } = await import('../assets/js/modules/sample.js');
+    const recruiter = 'IT Recruiter. Procesos de selección end-to-end de perfiles IT (desarrolladores, QA, DevOps). Sourcing con LinkedIn Recruiter y búsquedas booleanas. Greenhouse. Entrevistas por competencias. Time to hire y time to fill. Trabajo con hiring managers. Onboarding.';
+    const hrbp = 'HR Business Partner. Gestión integral de RRHH para 300 colaboradores. Relaciones laborales y convenios colectivos. Evaluación de desempeño, encuesta de clima, eNPS, plan de capacitación. Indicadores de rotación y ausentismo. Workday y Humand.';
+    assert.equal(rankPositions(recruiter, 1)[0].positionKey, 'IT_RECRUITER');
+    assert.equal(rankPositions(hrbp, 1)[0].positionKey, 'HRBP');
+    const devTop = rankPositions(SAMPLE_CV, 5).map(t => t.positionKey);
+    assert.ok(!devTop.includes('IT_RECRUITER') && !devTop.includes('HRBP'));
+});
+
+test('los consejos para RRHH no hablan de código', () => {
+    const cv = 'Recruiter. Reclutamiento y selección de perfiles IT. Entrevistas. Email: ana@ejemplo.com';
+    const res = analyze(cv, 'IT_RECRUITER');
+    const text = buildTips(res).map(t => t.text).join(' ');
+    assert.ok(!/código|stack|tests/i.test(text), text);
 });

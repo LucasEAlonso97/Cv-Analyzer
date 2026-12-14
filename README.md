@@ -1,6 +1,6 @@
 # CV Analyzer
 
-Herramienta web que analiza qué tan compatible es un CV con los filtros ATS para roles tech. El usuario elige el puesto, sube su CV en PDF o Word y obtiene un puntaje, las palabras clave que tiene y las que le faltan, y consejos concretos para mejorarlo.
+Herramienta web que analiza qué tan compatible es un CV con los filtros ATS para puestos de tecnología y recursos humanos. El usuario elige el puesto, sube su CV en PDF o Word y obtiene un puntaje, las palabras clave que tiene y las que le faltan, y consejos concretos para mejorarlo.
 
 **Demo:** https://lucasealonso97.github.io/Cv-Analyzer/
 
@@ -12,7 +12,7 @@ Herramienta web que analiza qué tan compatible es un CV con los filtros ATS par
 - **Español e inglés:** reconoce sinónimos en los dos idiomas ("pruebas unitarias" y "unit tests", "trabajo en equipo" y "teamwork").
 - **Búsqueda por palabra completa:** "Java" no coincide con "JavaScript", y C#, C++ y .NET se reconocen bien.
 - **Estructura para ATS:** revisa contacto, links, secciones, fechas y extensión.
-- **30 perfiles:** Full-Stack, Frontend, Backend, Mobile, Fintech, Forward Deployed Engineer, AI Engineer, Data Analyst, Data Scientist, Data Engineer, MLOps, Cloud, DevOps/SRE, Soporte IT, QA Automation, SDET, QA Manual, Product Manager, Product Owner, Project Manager, Analista Funcional, UX/UI, Scrum Master, Analista CRM, Consultor SAP y cinco de ciberseguridad: Analista SOC, Pentester, AppSec/DevSecOps, Cloud Security y GRC/Compliance.
+- **32 perfiles:** Full-Stack, Frontend, Backend, Mobile, Fintech, Forward Deployed Engineer, AI Engineer, Data Analyst, Data Scientist, Data Engineer, MLOps, Cloud, DevOps/SRE, Soporte IT, QA Automation, SDET, QA Manual, Product Manager, Product Owner, Project Manager, Analista Funcional, UX/UI, Scrum Master, Analista CRM, Consultor SAP y cinco de ciberseguridad: Analista SOC, Pentester, AppSec/DevSecOps, Cloud Security y GRC/Compliance. Además, dos de Recursos Humanos: IT Recruiter / Talent Acquisition y Generalista de RRHH / HRBP.
 - **QA Automation y SDET por separado:** el SDET pesa más la programación, el diseño del framework de testing y la integración en CI/CD; el QA Automation, el uso de herramientas y el diseño de casos.
 - **Informe por email (opcional):** con EmailJS, sin backend propio. Solo se envía el resumen del análisis, nunca el CV.
 - **¿Para qué puesto sos más compatible?:** el CV se compara con todos los puestos y se muestran los 3 donde mejor encaja; con un clic se ve el análisis de cada uno sin volver a subirlo.

@@ -198,6 +198,27 @@ const G = {
     pmCerts: { name: 'Certificaciones de gestión', terms: ['PMP', 'CAPM', 'PMI-ACP', 'PRINCE2 Foundation', 'PRINCE2 Practitioner', 'Google Project Management', 'IPMA', 'PgMP'] },
     statusReporting: { name: 'Seguimiento y reportes de avance', terms: ['reportes de avance', 'informes de avance', 'status report', 'status reports', 'informes de estado', 'reporting a dirección', 'executive reporting', 'comité de dirección', 'steering committee', 'seguimiento de proyectos', 'project tracking', 'KPIs del proyecto', 'lecciones aprendidas', 'lessons learned'] },
 
+    // ---------- Recursos Humanos: IT Recruiter ----------
+    recruiting: { name: 'Reclutamiento y selección', terms: ['reclutamiento', 'reclutamiento y selección', 'selección de personal', 'procesos de selección', 'recruiting', 'recruitment', 'recruiter', 'reclutadora', 'reclutador', 'talent acquisition', 'adquisición de talento', 'full cycle recruiting', 'full-cycle recruiting', 'end-to-end recruiting', 'hiring', 'contrataciones'] },
+    itProfiles: { name: 'Búsquedas de perfiles IT', terms: ['IT recruiter', 'IT recruiting', 'tech recruiter', 'tech recruiting', 'technical recruiter', 'technical recruiting', 'reclutamiento IT', 'búsquedas IT', 'perfiles IT', 'perfiles tecnológicos', 'perfiles técnicos', 'perfiles tech', 'desarrolladores', 'developers', 'software engineers', 'stack tecnológico', 'tech stack', 'seniority'] },
+    sourcing: { name: 'Sourcing', terms: ['sourcing', 'headhunting', 'hunting', 'búsqueda booleana', 'búsquedas booleanas', 'boolean search', 'LinkedIn Recruiter', 'Sales Navigator', 'talent pool', 'pool de talento', 'mapeo de talento', 'talent mapping', 'referidos', 'programa de referidos', 'referral program', 'pipeline de candidatos', 'candidate pipeline'] },
+    recruitingSoftware: { name: 'Software de reclutamiento (ATS)', terms: ['Greenhouse', 'Lever', 'Workable', 'Teamtailor', 'Recruitee', 'SmartRecruiters', 'Breezy HR', 'HiringRoom', 'Hiring Room', 'Zoho Recruit', 'Manatal', 'Pinpoint', 'iCIMS', 'Taleo', 'Workday Recruiting', 'JazzHR', 'Ashby', 'sistema ATS', 'ATS'] },
+    interviewing: { name: 'Entrevistas y evaluación', terms: ['entrevistas', 'entrevistas por competencias', 'entrevista por competencias', 'competency-based interviews', 'behavioral interviews', 'entrevistas técnicas', 'screening', 'screenings', 'evaluaciones técnicas', 'pruebas técnicas', 'technical assessment', 'assessment', 'assessment center', 'candidate experience', 'experiencia del candidato', 'feedback a candidatos'] },
+    recruitingMetrics: { name: 'Métricas de reclutamiento', terms: ['time to hire', 'time-to-hire', 'time to fill', 'time-to-fill', 'cost per hire', 'costo por contratación', 'offer acceptance rate', 'tasa de aceptación', 'quality of hire', 'funnel de reclutamiento', 'recruiting funnel', 'KPIs de reclutamiento', 'métricas de reclutamiento', 'recruiting metrics'] },
+    hiringManagers: { name: 'Trabajo con hiring managers', terms: ['hiring managers', 'hiring manager', 'intake', 'kick-off de búsqueda', 'relevamiento del perfil', 'perfil del puesto', 'job requirements', 'negociación de ofertas', 'offer negotiation', 'propuestas laborales', 'ofertas laborales', 'cierre de ofertas'] },
+    employerBranding: { name: 'Employer branding', terms: ['employer branding', 'marca empleadora', 'EVP', 'propuesta de valor al empleado', 'job descriptions', 'descripciones de puesto', 'publicación de avisos', 'job posting', 'job postings', 'ferias de empleo', 'job fairs', 'university relations', 'relaciones con universidades'] },
+    onboarding: { name: 'Onboarding', terms: ['onboarding', 'inducción', 'preboarding', 'offboarding', 'integración de nuevos ingresos'] },
+
+    // ---------- Recursos Humanos: Generalista / HRBP ----------
+    hrGeneralist: { name: 'Gestión integral de RRHH', terms: ['recursos humanos', 'RRHH', 'RR.HH.', 'RR HH', 'human resources', 'HR Business Partner', 'HRBP', 'business partner de RRHH', 'generalista de RRHH', 'HR generalist', 'gestión de personas', 'people partner', 'People Operations', 'People Ops', 'capital humano', 'talento humano', 'gestión del talento', 'talent management'] },
+    laborRelations: { name: 'Relaciones laborales', terms: ['relaciones laborales', 'labor relations', 'employee relations', 'legislación laboral', 'derecho laboral', 'labor law', 'employment law', 'convenios colectivos', 'convenio colectivo', 'sindicatos', 'sindicato', 'gremios', 'unions', 'desvinculaciones', 'desvinculación', 'terminations', 'conflictos laborales', 'procesos disciplinarios', 'medidas disciplinarias'] },
+    performance: { name: 'Gestión del desempeño', terms: ['evaluación de desempeño', 'evaluaciones de desempeño', 'gestión del desempeño', 'performance review', 'performance reviews', 'performance management', 'feedback 360', 'evaluación 360', '360 feedback', 'plan de carrera', 'planes de carrera', 'career path', 'career paths', 'planes de desarrollo', 'PDI', 'calibración', 'calibration', 'promociones'] },
+    climateCulture: { name: 'Clima, cultura y engagement', terms: ['clima laboral', 'clima organizacional', 'encuesta de clima', 'encuestas de clima', 'engagement', 'employee engagement', 'eNPS', 'Great Place to Work', 'GPTW', 'cultura organizacional', 'company culture', 'bienestar', 'wellbeing', 'well-being', 'experiencia del empleado', 'employee experience', 'retención de talento', 'retention', 'comunicación interna', 'internal communications', 'diversidad e inclusión', 'DEI'] },
+    trainingDev: { name: 'Capacitación y desarrollo', terms: ['capacitación', 'capacitaciones', 'learning and development', 'L&D', 'desarrollo de talento', 'talent development', 'detección de necesidades de capacitación', 'DNC', 'plan de capacitación', 'programas de liderazgo', 'leadership development', 'e-learning', 'LMS', 'mentoring', 'mentoría'] },
+    hrMetrics: { name: 'Indicadores de RRHH', terms: ['rotación', 'rotación de personal', 'turnover', 'ausentismo', 'absenteeism', 'headcount', 'dotación', 'indicadores de RRHH', 'KPIs de RRHH', 'HR metrics', 'People Analytics', 'HR analytics', 'tablero de RRHH', 'dashboard de RRHH'] },
+    hris: { name: 'Sistemas de RRHH (HRIS)', terms: ['HRIS', 'HCM', 'Workday', 'BambooHR', 'Humand', 'SuccessFactors', 'SAP SuccessFactors', 'Oracle HCM', 'Meta4', 'Buk', 'Factorial', 'Personio', 'Rippling', 'HiBob', 'Hibob', 'Lattice', 'Culture Amp', '15Five', 'Visma'] },
+    compensation: { name: 'Compensaciones y beneficios', terms: ['compensaciones', 'compensaciones y beneficios', 'compensation and benefits', 'compensation & benefits', 'C&B', 'total rewards', 'bandas salariales', 'salary bands', 'encuestas salariales', 'encuesta salarial', 'salary survey', 'política salarial', 'política de beneficios', 'paquete de beneficios'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -273,6 +294,17 @@ export const ROLE_REQUIREMENTS = {
         req(G.pmCore, 3), req(G.stakeholders, 3),
         req(G.pmBudget, 2), req(G.riskMgmt, 2), req(G.pmMethods, 2), req(G.pmTools, 2), req(G.statusReporting, 2),
         req(G.pmCerts, 1), req(G.dataBasic, 1)
+    ],
+    // ---------- Recursos Humanos ----------
+    IT_RECRUITER: [
+        req(G.recruiting, 3), req(G.itProfiles, 3),
+        req(G.sourcing, 2), req(G.recruitingSoftware, 2), req(G.interviewing, 2), req(G.recruitingMetrics, 2),
+        req(G.hiringManagers, 1), req(G.employerBranding, 1), req(G.onboarding, 1)
+    ],
+    HRBP: [
+        req(G.hrGeneralist, 3), req(G.laborRelations, 3),
+        req(G.performance, 2), req(G.climateCulture, 2), req(G.trainingDev, 2), req(G.hrMetrics, 2),
+        req(G.hris, 1), req(G.compensation, 1), req(G.recruiting, 1), req(G.onboarding, 1)
     ],
     // ---------- Ciberseguridad ----------
     SOC_ANALYST: [

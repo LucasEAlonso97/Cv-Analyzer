@@ -99,8 +99,12 @@ export function analyze(rawText, positionKey) {
 }
 
 /** Consejos según lo que falta, empezando por lo más importante. */
+// Puestos de RRHH: los consejos usan ejemplos de su trabajo, no de desarrollo.
+const HR_POSITIONS = new Set(['IT_RECRUITER', 'HRBP']);
+
 export function buildTips(res) {
     const tips = [];
+    const isHR = HR_POSITIONS.has(res.positionKey);
     const missingKey = res.missing.filter(r => r.weight === 3);
     const missingImportant = res.missing.filter(r => r.weight === 2);
 
@@ -114,7 +118,7 @@ export function buildTips(res) {
         tips.push({
             type: 'info',
             title: 'Requisitos importantes que no aparecen',
-            text: `${missingImportant.map(r => r.name).join(', ')}. Si tenés experiencia en alguno, sumalo a tu stack o a tus proyectos.`
+            text: `${missingImportant.map(r => r.name).join(', ')}. Si tenés experiencia en alguno, ${isHR ? 'sumalo a tu experiencia con un ejemplo o un logro concreto' : 'sumalo a tu stack o a tus proyectos'}.`
         });
     }
 
@@ -131,7 +135,9 @@ export function buildTips(res) {
         tips.push({
             type: 'info',
             title: 'Mostrá cómo usás IA',
-            text: 'Cada vez más avisos la piden. Contá qué herramientas usás y para qué: revisar código, generar tests, documentar.'
+            text: isHR
+                ? 'Cada vez más avisos la piden. Contá qué herramientas usás y para qué: redactar avisos, armar búsquedas booleanas, preparar entrevistas, analizar encuestas.'
+                : 'Cada vez más avisos la piden. Contá qué herramientas usás y para qué: revisar código, generar tests, documentar.'
         });
     }
 
@@ -139,7 +145,9 @@ export function buildTips(res) {
         tips.push({
             type: 'info',
             title: 'Contá cómo trabajás con otros',
-            text: 'Casi no aparecen habilidades blandas escritas. Sumá ejemplos concretos: "trabajo en equipo con diseño y QA", "comunicación con el cliente".'
+            text: isHR
+                ? 'Casi no aparecen habilidades blandas escritas. Sumá ejemplos concretos: "acompañé a líderes en procesos de cambio", "comunicación con candidatos y hiring managers".'
+                : 'Casi no aparecen habilidades blandas escritas. Sumá ejemplos concretos: "trabajo en equipo con diseño y QA", "comunicación con el cliente".'
         });
     }
 
