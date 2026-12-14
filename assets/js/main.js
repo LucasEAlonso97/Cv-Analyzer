@@ -218,7 +218,8 @@ function readFile(file) {
 function runAnalysis(positionKey) {
     const analysis = { ...analyze(lastText, positionKey), positionName: positionLabel(positionKey) };
     analysis.tips = buildTips(analysis);
-    analysis.ranking = rankPositions(lastText, 3);
+    // Solo se sugieren puestos con al menos 30% de los requisitos: menos que eso confunde.
+    analysis.ranking = rankPositions(lastText, 3, 30);
     if (!isSample) saveHistory(analysis);
     lastAnalysis = analysis;
     displayResults(analysis);
@@ -413,7 +414,10 @@ function renderRanking(res) {
     const list = res.ranking || [];
     $('matchBlock').hidden = list.length === 0;
     const total = document.querySelectorAll('#positionSelect option[value]:not([value=""])').length;
-    $('matchNote').textContent = `Comparamos ${isSample ? 'el CV' : 'tu CV'} con los ${total} puestos`;
+    const onlyCurrent = list.length === 1 && list[0].positionKey === res.positionKey;
+    $('matchNote').textContent = onlyCurrent
+        ? `De los ${total} puestos, es el único donde ${isSample ? 'el CV' : 'tu CV'} cubre al menos el 30% de los requisitos`
+        : `Comparamos ${isSample ? 'el CV' : 'tu CV'} con los ${total} puestos`;
     $('matchList').innerHTML = list.map((m, i) => {
         const current = m.positionKey === res.positionKey;
         return `

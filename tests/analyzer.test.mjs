@@ -187,3 +187,11 @@ test('los consejos para RRHH no hablan de código', () => {
     const text = buildTips(res).map(t => t.text).join(' ');
     assert.ok(!/código|stack|tests/i.test(text), text);
 });
+
+test('el ranking no sugiere puestos con coincidencias muy bajas', async () => {
+    const { rankPositions } = await import('../assets/js/modules/analyzer.js');
+    const recruiter = 'IT Recruiter. Procesos de selección de perfiles IT. Sourcing con LinkedIn Recruiter. Greenhouse. Entrevistas por competencias. Time to hire.';
+    const top = rankPositions(recruiter, 3, 30);
+    assert.deepEqual(top.map(t => t.positionKey), ['IT_RECRUITER']);
+    assert.deepEqual(rankPositions('Hola, soy Juan.', 3, 30), []);
+});
