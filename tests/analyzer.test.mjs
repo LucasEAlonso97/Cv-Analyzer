@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 32);
+    assert.equal(keys.length, 39);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -194,4 +194,23 @@ test('el ranking no sugiere puestos con coincidencias muy bajas', async () => {
     const top = rankPositions(recruiter, 3, 30);
     assert.deepEqual(top.map(t => t.positionKey), ['IT_RECRUITER']);
     assert.deepEqual(rankPositions('Hola, soy Juan.', 3, 30), []);
+});
+
+test('los puestos en tendencia se distinguen de sus vecinos', async () => {
+    const { rankPositions } = await import('../assets/js/modules/analyzer.js');
+    const top = (cv) => rankPositions(cv, 1)[0].positionKey;
+    const pct = (cv, role) => {
+        const reqs = evaluateRequirements(createMatcher(cv), role);
+        return reqs.filter(r => r.met).reduce((a, r) => a + r.weight, 0) / reqs.reduce((a, r) => a + r.weight, 0);
+    };
+    const ml = 'ML Engineer. Python, PyTorch, entrenamiento de modelos, feature engineering, XGBoost. MLflow y SageMaker. pandas, NumPy. SQL. Git. Entrenamiento distribuido en GPU.';
+    const ai = 'AI Engineer. TypeScript y Python. RAG con pgvector, OpenAI y Claude. Agentes con LangGraph y MCP. Evals con Langfuse. APIs con FastAPI. Git.';
+    assert.ok(pct(ml, 'ML_ENGINEER') > pct(ml, 'AI_ENGINEER'));
+    assert.ok(pct(ai, 'AI_ENGINEER') > pct(ai, 'ML_ENGINEER'));
+    assert.equal(top('Platform Engineer. Construí la plataforma interna con Backstage y golden paths. Kubernetes, Helm, Argo CD, Terraform, GitHub Actions, AWS.'), 'PLATFORM_ENGINEER');
+    assert.equal(top('Analytics Engineer. Modelos en dbt sobre Snowflake, SQL avanzado, modelado dimensional, Looker. Git. Tests de calidad de datos.'), 'ANALYTICS_ENGINEER');
+    assert.equal(top('Tech Lead de un equipo de 6 devs. Mentoring, reuniones 1:1, entrevistas técnicas. Code reviews, deuda técnica, roadmap técnico, métricas DORA. Node.js, microservicios.'), 'TECH_LEAD');
+    assert.equal(top('Solutions Engineer. Preventa técnica: demos, POCs y RFPs para clientes enterprise. Integraciones vía API REST y webhooks, SSO con SAML. AWS. Python.'), 'SOLUTIONS_ENGINEER');
+    assert.equal(top('AI Consultant. Consultoría en estrategia de IA y adopción de IA generativa para clientes enterprise. Talleres, business case. Microsoft Copilot, ChatGPT Enterprise, n8n. Gestión del cambio.'), 'AI_CONSULTANT');
+    assert.equal(top('Arquitecto de software. System design, patrones de diseño, DDD, CQRS. Microservicios event-driven con Kafka. Alta disponibilidad, escalabilidad. AWS. Java. PostgreSQL. ADRs.'), 'SOFTWARE_ARCHITECT');
 });

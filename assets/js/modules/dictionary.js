@@ -219,6 +219,35 @@ const G = {
     hris: { name: 'Sistemas de RRHH (HRIS)', terms: ['HRIS', 'HCM', 'Workday', 'BambooHR', 'Humand', 'SuccessFactors', 'SAP SuccessFactors', 'Oracle HCM', 'Meta4', 'Buk', 'Factorial', 'Personio', 'Rippling', 'HiBob', 'Hibob', 'Lattice', 'Culture Amp', '15Five', 'Visma'] },
     compensation: { name: 'Compensaciones y beneficios', terms: ['compensaciones', 'compensaciones y beneficios', 'compensation and benefits', 'compensation & benefits', 'C&B', 'total rewards', 'bandas salariales', 'salary bands', 'encuestas salariales', 'encuesta salarial', 'salary survey', 'política salarial', 'política de beneficios', 'paquete de beneficios'] },
 
+    // ---------- Machine Learning Engineer ----------
+    mlTraining: { name: 'Entrenamiento de modelos', terms: ['PyTorch', 'TensorFlow', 'Keras', 'JAX', 'scikit-learn', 'sklearn', 'XGBoost', 'LightGBM', 'CatBoost', 'deep learning', 'aprendizaje profundo', 'entrenamiento de modelos', 'model training', 'training de modelos', 'feature engineering', 'ingeniería de features', 'hyperparameter tuning', 'ajuste de hiperparámetros', 'redes neuronales', 'neural networks', 'computer vision', 'visión por computadora', 'series temporales', 'time series', 'sistemas de recomendación', 'recommender systems'] },
+    mlCompute: { name: 'GPU y entrenamiento distribuido', terms: ['GPU', 'GPUs', 'CUDA', 'entrenamiento distribuido', 'distributed training', 'Ray', 'DeepSpeed', 'Horovod', 'mixed precision', 'ONNX', 'TensorRT', 'quantization', 'cuantización'] },
+
+    // ---------- AI Consultant ----------
+    aiStrategy: { name: 'Estrategia y adopción de IA', terms: ['estrategia de IA', 'AI strategy', 'adopción de IA', 'AI adoption', 'casos de uso de IA', 'AI use cases', 'roadmap de IA', 'AI roadmap', 'transformación digital', 'digital transformation', 'transformación con IA', 'AI transformation', 'IA generativa', 'generative AI', 'GenAI', 'implementación de IA', 'AI implementation', 'automatización con IA', 'AI automation'] },
+    consulting: { name: 'Consultoría', terms: ['consultoría', 'consulting', 'consultor', 'consultora', 'consultant', 'advisory', 'asesoramiento', 'diagnóstico', 'assessment', 'workshops', 'talleres', 'business case', 'propuestas', 'recomendaciones', 'clientes enterprise'] },
+    aiGovernance: { name: 'Gobierno de IA y gestión del cambio', terms: ['gobierno de IA', 'AI governance', 'IA responsable', 'responsible AI', 'ética de IA', 'AI ethics', 'EU AI Act', 'riesgos de IA', 'AI risk', 'gestión del cambio', 'change management', 'adopción', 'capacitación en IA', 'AI literacy', 'alfabetización en IA'] },
+    aiProductivity: { name: 'Herramientas de IA y automatización', terms: ['ChatGPT', 'ChatGPT Enterprise', 'Microsoft Copilot', 'Copilot', 'Copilot Studio', 'Gemini', 'Claude', 'n8n', 'Make.com', 'Zapier', 'Power Automate', 'prompt engineering', 'ingeniería de prompts', 'agentes de IA', 'AI agents', 'asistentes virtuales', 'chatbots'] },
+
+    // ---------- Solutions Engineer ----------
+    presales: { name: 'Preventa técnica', terms: ['preventa', 'pre-sales', 'presales', 'solutions engineer', 'sales engineer', 'solutions consultant', 'ingeniero de preventa', 'demos', 'demostraciones', 'POC', 'POCs', 'proof of concept', 'prueba de concepto', 'RFP', 'RFPs', 'RFI', 'propuestas técnicas', 'technical proposals', 'evaluaciones técnicas', 'technical discovery'] },
+
+    // ---------- Arquitecto de software ----------
+    archDesign: { name: 'Diseño de sistemas y patrones', terms: ['arquitectura de software', 'software architecture', 'system design', 'diseño de sistemas', 'patrones de diseño', 'design patterns', 'SOLID', 'DDD', 'domain-driven design', 'clean architecture', 'arquitectura hexagonal', 'hexagonal', 'CQRS', 'event sourcing', 'ADR', 'ADRs', 'C4 model', 'modelo C4', 'UML', 'diagramas de arquitectura'] },
+    scalability: { name: 'Escalabilidad y resiliencia', terms: ['escalabilidad', 'scalability', 'escalable', 'scalable', 'alta disponibilidad', 'high availability', 'resiliencia', 'resilience', 'tolerancia a fallos', 'fault tolerance', 'caching', 'load balancing', 'balanceo de carga', 'sharding', 'replicación', 'replication', 'circuit breaker', 'rate limiting', 'baja latencia', 'low latency'] },
+
+    // ---------- Tech Lead / Engineering Manager ----------
+    techLeadership: { name: 'Liderazgo técnico', terms: ['tech lead', 'technical lead', 'líder técnico', 'líder técnica', 'engineering manager', 'gerente de ingeniería', 'team lead', 'team leader', 'líder de equipo', 'liderazgo técnico', 'technical leadership', 'gestión de equipos', 'team management', 'lideré un equipo', 'lideré el equipo', 'direct reports', 'reportes directos', 'one-on-ones', 'one on ones', 'reuniones 1:1', '1:1'] },
+    peopleDev: { name: 'Desarrollo del equipo', terms: ['mentoring', 'mentoría', 'mentoreé', 'coaching', 'onboarding', 'evaluación de desempeño', 'evaluaciones de desempeño', 'performance reviews', 'plan de carrera', 'career growth', 'career ladder', 'contratación', 'hiring', 'entrevistas técnicas', 'technical interviews', 'armé el equipo'] },
+    engPractices: { name: 'Prácticas de ingeniería', terms: ['code review', 'code reviews', 'revisión de código', 'revisiones de código', 'pull requests', 'pair programming', 'buenas prácticas', 'best practices', 'estándares de código', 'coding standards', 'deuda técnica', 'technical debt', 'tech debt', 'refactoring', 'refactorización', 'RFC', 'RFCs', 'postmortems', 'documentación técnica'] },
+    engDelivery: { name: 'Planificación y entregas', terms: ['roadmap', 'roadmap técnico', 'estimaciones', 'estimation', 'priorización', 'prioritization', 'OKRs', 'métricas DORA', 'DORA', 'lead time', 'deployment frequency', 'sprint planning', 'release planning', 'planificación de releases', 'capacidad del equipo'] },
+
+    // ---------- Platform Engineer ----------
+    platformDev: { name: 'Plataforma interna para desarrolladores', terms: ['platform engineering', 'platform engineer', 'plataforma interna', 'internal developer platform', 'IDP', 'developer platform', 'Backstage', 'golden paths', 'golden path', 'self-service', 'autoservicio', 'developer experience', 'DevEx', 'DX', 'service catalog', 'catálogo de servicios', 'Crossplane', 'templates de servicios', 'paved road'] },
+
+    // ---------- Analytics Engineer ----------
+    analyticsEng: { name: 'dbt y capa semántica', terms: ['dbt', 'dbt Core', 'dbt Cloud', 'SQLMesh', 'Dataform', 'analytics engineering', 'analytics engineer', 'capa semántica', 'semantic layer', 'LookML', 'metrics layer', 'Cube.dev', 'modelos de datos', 'data models', 'transformaciones en SQL', 'SQL transformations'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -294,6 +323,43 @@ export const ROLE_REQUIREMENTS = {
         req(G.pmCore, 3), req(G.stakeholders, 3),
         req(G.pmBudget, 2), req(G.riskMgmt, 2), req(G.pmMethods, 2), req(G.pmTools, 2), req(G.statusReporting, 2),
         req(G.pmCerts, 1), req(G.dataBasic, 1)
+    ],
+    // ---------- Puestos en tendencia (dic 2026) ----------
+    // ML Engineer entrena modelos; AI Engineer construye productos con LLMs.
+    ML_ENGINEER: [
+        req(G.python, 3), req(G.mlTraining, 3), req(G.mlDeploy, 2),
+        req(G.dataScienceLibs, 2), req(G.sql, 2), req(G.git, 2), req(G.stats, 1),
+        req(G.mlCompute, 1), req(G.bigData, 1), req(G.mlMonitoring, 1), req(G.containers, 1)
+    ],
+    AI_CONSULTANT: [
+        req(G.aiStrategy, 3), req(G.consulting, 3),
+        req(G.aiProductivity, 2), req(G.llmApis, 2), req(G.stakeholders, 2), req(G.aiGovernance, 2),
+        req(G.processModeling, 1), req(G.metrics, 1), req(G.pmCore, 1)
+    ],
+    SOLUTIONS_ENGINEER: [
+        req(G.presales, 3), req(G.integrations, 3),
+        req(G.customerFacing, 2), req(G.cloud, 2), req(G.fdeLang, 2), req(G.onsite, 2),
+        req(G.auth, 1), req(G.architecture, 1), req(G.crmPlatforms, 1), req(G.appliedAi, 1)
+    ],
+    SOFTWARE_ARCHITECT: [
+        req(G.archDesign, 3), req(G.architecture, 3),
+        req(G.scalability, 2), req(G.cloudProvider, 2), req(G.backendLang, 2), req(G.database, 2), req(G.techLeadership, 2),
+        req(G.threatModeling, 1), req(G.iac, 1), req(G.monitoring, 1), req(G.engPractices, 1)
+    ],
+    TECH_LEAD: [
+        req(G.techLeadership, 3), req(G.peopleDev, 3),
+        req(G.engPractices, 2), req(G.engDelivery, 2), req(G.backendLang, 2), req(G.architecture, 2),
+        req(G.agile, 1), req(G.stakeholders, 1), req(G.cicd, 1)
+    ],
+    PLATFORM_ENGINEER: [
+        req(G.platformDev, 3), req(G.orchestration, 3),
+        req(G.iac, 2), req(G.cicd, 2), req(G.gitops, 2), req(G.cloudProvider, 2),
+        req(G.monitoring, 1), req(G.devopsScripting, 1), req(G.containerSec, 1), req(G.finops, 1)
+    ],
+    ANALYTICS_ENGINEER: [
+        req(G.analyticsEng, 3), req(G.sql, 3),
+        req(G.dataModeling, 2), req(G.warehouse, 2), req(G.biTools, 2), req(G.git, 2),
+        req(G.dataQuality, 1), req(G.etl, 1), req(G.python, 1), req(G.stakeholders, 1)
     ],
     // ---------- Recursos Humanos ----------
     IT_RECRUITER: [
