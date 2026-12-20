@@ -403,6 +403,8 @@ select:focus-visible, input:focus-visible, .btn:focus-visible, .dropzone:focus-w
 #results { margin-top: 24px; }
 
 .results { display: grid; gap: 36px; animation: rise .45s ease both; }
+/* Sin esto, un hijo con ancho fijo (como el reCAPTCHA) estira toda la grilla en el celular. */
+.results > * { min-width: 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
@@ -620,7 +622,9 @@ select:focus-visible, input:focus-visible, .btn:focus-visible, .dropzone:focus-w
 
 .email-form { display: flex; gap: 10px; }
 .email-form input { min-height: 50px; }
-.email-captcha { margin-top: 12px; min-height: 78px; }
+.email-captcha { margin-top: 12px; min-height: 78px; max-width: 100%; overflow: hidden; }
+/* El reCAPTCHA mide 304px fijos: en pantallas angostas se achica con scale (ver email.js). */
+.email-captcha-inner { width: 304px; transform-origin: 0 0; }
 
 .status { margin: 0; font-size: 15px; font-weight: 600; }
 .status.ok { color: var(--green); }
@@ -750,6 +754,14 @@ select:focus-visible, input:focus-visible, .btn:focus-visible, .dropzone:focus-w
     .topbar-links a:first-child { display: none; }
     .match { grid-template-columns: 28px minmax(0, 1fr); }
     .match-score, .match-tag, .match .btn { grid-column: 2; justify-self: start; }
+}
+
+/* Celulares angostos: menos márgenes para que el contenido (y el reCAPTCHA) tenga lugar. */
+@media (max-width: 480px) {
+    .container { padding: 0 14px; }
+    .card { padding: 16px; }
+    .results-head { padding: 18px 16px; }
+    .email-block, .share-block { padding: 16px; }
 }
 
 /* ---------- Impresión / PDF ---------- */

@@ -31,13 +31,31 @@ export function renderCaptcha(containerId) {
         setTimeout(() => renderCaptcha(containerId), 300);
         return;
     }
+    const container = document.getElementById(containerId);
     if (captchaWidgetId === null) {
-        captchaWidgetId = window.grecaptcha.render(containerId, {
+        const inner = document.createElement('div');
+        inner.className = 'email-captcha-inner';
+        container.appendChild(inner);
+        captchaWidgetId = window.grecaptcha.render(inner, {
             sitekey: EMAILJS_CONFIG.recaptchaSiteKey
         });
+        window.addEventListener('resize', () => fitCaptcha(container));
     } else {
         window.grecaptcha.reset(captchaWidgetId);
     }
+    requestAnimationFrame(() => fitCaptcha(container));
+}
+
+const CAPTCHA_W = 304;
+const CAPTCHA_H = 78;
+
+/** Achica el reCAPTCHA (ancho fijo de 304px) para que entre en pantallas angostas. */
+export function fitCaptcha(container) {
+    const inner = container && container.querySelector('.email-captcha-inner');
+    if (!inner || !container.clientWidth) return;
+    const scale = Math.min(1, container.clientWidth / CAPTCHA_W);
+    inner.style.transform = scale < 1 ? `scale(${scale})` : '';
+    container.style.height = `${Math.ceil(CAPTCHA_H * scale)}px`;
 }
 
 export const getCaptchaToken = () =>
