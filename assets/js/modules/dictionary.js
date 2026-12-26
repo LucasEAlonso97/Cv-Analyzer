@@ -248,6 +248,41 @@ const G = {
     // ---------- Analytics Engineer ----------
     analyticsEng: { name: 'dbt y capa semántica', terms: ['dbt', 'dbt Core', 'dbt Cloud', 'SQLMesh', 'Dataform', 'analytics engineering', 'analytics engineer', 'capa semántica', 'semantic layer', 'LookML', 'metrics layer', 'Cube.dev', 'modelos de datos', 'data models', 'transformaciones en SQL', 'SQL transformations'] },
 
+    // ---------- Videojuegos ----------
+    gameEngine: { name: 'Motor de videojuegos', terms: ['Unity', 'Unity 3D', 'Unity3D', 'Unreal', 'Unreal Engine', 'UE4', 'UE5', 'Godot', 'GameMaker', 'Cocos2d', 'Cocos Creator', 'Defold', 'motor de videojuegos', 'game engine'] },
+    gameLang: { name: 'Lenguaje para juegos', terms: ['C#', 'C++', 'Blueprints', 'GDScript', 'Lua'] },
+    gameplay: { name: 'Programación de gameplay', terms: ['gameplay', 'programación de gameplay', 'gameplay programming', 'gameplay programmer', 'mecánicas de juego', 'game mechanics', 'physics engine', 'Rigidbody', 'IA de enemigos', 'enemy AI', 'pathfinding', 'NavMesh', 'behavior trees', 'árboles de comportamiento', 'character controller', 'controlador de personaje', 'collision detection', 'detección de colisiones', 'game loop'] },
+    gamePerf: { name: 'Optimización de juegos', terms: ['profiling', 'profiler', 'Unity Profiler', 'Unreal Insights', 'frame rate', 'FPS', 'draw calls', 'batching', 'object pooling', 'occlusion culling', 'garbage collection', 'gestión de memoria', 'memory management', 'optimización de rendimiento', 'performance optimization'] },
+    gamePortfolio: { name: 'Portfolio y juegos publicados', terms: ['portfolio', 'portafolio', 'itch.io', 'Steam', 'game jam', 'game jams', 'Global Game Jam', 'Ludum Dare', 'juegos publicados', 'juego publicado', 'published games', 'demo jugable', 'playable demo', 'Google Play', 'App Store'] },
+    gameVcs: { name: 'Control de versiones', terms: ['Git', 'GitHub', 'GitLab', 'Plastic SCM', 'Unity Version Control', 'Perforce', 'Helix Core', 'SVN'] },
+    gamePlatforms: { name: 'Plataformas', terms: ['juegos mobile', 'mobile games', 'consolas', 'consoles', 'PlayStation', 'PS4', 'PS5', 'Xbox', 'Nintendo Switch', 'Steam Deck', 'WebGL', 'realidad virtual', 'VR', 'Meta Quest', 'Oculus', 'realidad aumentada', 'AR'] },
+    multiplayer: { name: 'Multijugador', terms: ['multiplayer', 'multijugador', 'netcode', 'Photon', 'Mirror', 'Netcode for GameObjects', 'Fish-Net', 'replication', 'replicación de red', 'dedicated servers', 'servidores dedicados', 'PlayFab', 'Nakama', 'matchmaking'] },
+    gameSdks: { name: 'Monetización y analítica', terms: ['monetización', 'monetization', 'in-app purchases', 'compras in-app', 'IAP', 'AdMob', 'Unity Ads', 'ironSource', 'AppLovin', 'GameAnalytics', 'LiveOps', 'live ops', 'Firebase'] },
+    gameUI: { name: 'UI del juego', terms: ['UI de juego', 'game UI', 'HUD', 'UI Toolkit', 'UMG', 'uGUI', 'Unity UI', 'menús del juego'] },
+
+    gameTesting: { name: 'Testing de videojuegos', terms: ['game testing', 'testing de videojuegos', 'QA de videojuegos', 'game tester', 'tester de videojuegos', 'game QA', 'playtesting', 'playtest', 'playtests', 'casos de prueba', 'test cases', 'planes de prueba', 'test plans'] },
+    gameCert: { name: 'Certificación de consolas', terms: ['TRC', 'TCR', 'XR requirements', 'lotcheck', 'certificación de consolas', 'console certification', 'requisitos de plataforma', 'platform requirements', 'first-party', 'PlayStation', 'Xbox', 'Nintendo'] },
+    compatTesting: { name: 'Compatibilidad y rendimiento', terms: ['compatibility testing', 'pruebas de compatibilidad', 'testing de compatibilidad', 'device testing', 'pruebas en dispositivos', 'testing de rendimiento', 'performance testing', 'FPS', 'crashes', 'crash', 'memory leaks', 'fugas de memoria'] },
+    gameKnowledge: { name: 'Conocimiento de la industria', terms: ['videojuegos', 'video games', 'videogames', 'gaming', 'industria de videojuegos', 'game industry', 'gamer'] },
+    gameLocalization: { name: 'Localización', terms: ['localización', 'localization', 'LQA', 'pruebas lingüísticas', 'linguistic testing'] },
+    gameAutomation: { name: 'Automatización en juegos', terms: ['GameDriver', 'AltTester', 'Airtest', 'Unity Test Framework', 'Gauntlet', 'automated testing', 'test automation', 'automatización de pruebas'] },
+
+    gameDesign: { name: 'Diseño de mecánicas y sistemas', terms: ['game design', 'game designer', 'diseño de juegos', 'diseño de videojuegos', 'diseño de mecánicas', 'mechanics design', 'systems design', 'diseño de sistemas de juego', 'core loop', 'game feel', 'mecánicas de juego', 'game mechanics'] },
+    gdd: { name: 'Documentación de diseño (GDD)', terms: ['GDD', 'game design document', 'documento de diseño', 'documentación de diseño', 'design docs', 'one-pager', 'Machinations'] },
+    levelDesign: { name: 'Diseño de niveles', terms: ['level design', 'diseño de niveles', 'level designer', 'blockout', 'greyboxing', 'grayboxing', 'whitebox', 'player flow', 'flujo del jugador', 'pacing'] },
+    gameBalance: { name: 'Balance y economía del juego', terms: ['balanceo', 'game balance', 'balancing', 'economía del juego', 'game economy', 'economy design', 'curva de dificultad', 'difficulty curve', 'progresión del jugador', 'player progression', 'tuning'] },
+    gamePrototype: { name: 'Prototipado', terms: ['prototipo jugable', 'playable prototype', 'prototipado rápido', 'rapid prototyping', 'paper prototype', 'paper prototyping', 'prototipado de mecánicas', 'prototipos'] },
+    playerMetrics: { name: 'Métricas de jugadores', terms: ['métricas de jugadores', 'player metrics', 'retención', 'retention', 'D1', 'D7', 'D30', 'DAU', 'MAU', 'ARPU', 'ARPDAU', 'LTV', 'telemetría', 'telemetry', 'GameAnalytics'] },
+    narrative: { name: 'Narrativa', terms: ['narrative design', 'diseño narrativo', 'narrativa', 'worldbuilding', 'guion de videojuegos', 'diálogos', 'dialogue', 'quests', 'misiones', 'Twine', 'Ink', 'articy'] },
+
+    shaders: { name: 'Shaders', terms: ['shaders', 'shader', 'HLSL', 'GLSL', 'Shader Graph', 'Amplify Shader', 'ShaderLab', 'Material Editor', 'compute shaders', 'node-based shaders'] },
+    vfx: { name: 'Efectos visuales (VFX)', terms: ['VFX', 'efectos visuales', 'visual effects', 'partículas', 'particles', 'particle systems', 'Niagara', 'VFX Graph', 'Shuriken', 'PopcornFX'] },
+    assetOptimization: { name: 'Optimización de assets', terms: ['LOD', 'LODs', 'draw calls', 'batching', 'texture atlas', 'atlas de texturas', 'optimización de assets', 'asset optimization', 'polycount', 'texture compression', 'compresión de texturas', 'mipmaps', 'GPU profiling', 'RenderDoc', 'PIX'] },
+    taTools: { name: 'Herramientas y scripting de arte', terms: ['editor tools', 'herramientas de editor', 'editor scripting', 'art pipeline', 'pipelines de arte', 'pipeline de arte', 'MaxScript', 'MEL', 'PyMEL', 'bpy', 'Editor Utility Widgets', 'tools de arte'] },
+    dcc: { name: 'Software 3D', terms: ['Blender', 'Maya', '3ds Max', 'Houdini', 'Substance Painter', 'Substance Designer', 'ZBrush', 'Marmoset', 'SpeedTree', 'Cinema 4D'] },
+    gameRendering: { name: 'Rendering', terms: ['rendering', 'render pipeline', 'URP', 'HDRP', 'Lumen', 'Nanite', 'lighting', 'iluminación', 'post-processing', 'post-procesado', 'PBR', 'ray tracing'] },
+    rigging: { name: 'Rigging y animación', terms: ['rigging', 'skinning', 'Mecanim', 'Control Rig', 'Animation Blueprint', 'motion capture', 'mocap', 'inverse kinematics', 'retargeting', 'animación 3D', '3D animation'] },
+
     // ---------- Scrum Master ----------
     scrum: { name: 'Scrum y ceremonias', terms: ['Scrum', 'Scrum Master', 'ceremonias', 'ceremonias ágiles', 'daily', 'dailies', 'daily standup', 'sprint planning', 'planificación del sprint', 'sprint review', 'retrospectivas', 'retrospectiva', 'retrospectives', 'refinamiento', 'refinement'] },
     agileFrameworks: { name: 'Marcos ágiles', terms: ['Kanban', 'Scaled Agile', 'Scaled Agile Framework', 'Large-Scale Scrum', 'Lean', 'Scrumban', 'Agile', 'ágil', 'metodologías ágiles', 'transformación ágil', 'agile transformation'] },
@@ -360,6 +395,27 @@ export const ROLE_REQUIREMENTS = {
         req(G.analyticsEng, 3), req(G.sql, 3),
         req(G.dataModeling, 2), req(G.warehouse, 2), req(G.biTools, 2), req(G.git, 2),
         req(G.dataQuality, 1), req(G.etl, 1), req(G.python, 1), req(G.stakeholders, 1)
+    ],
+    // ---------- Videojuegos ----------
+    GAME_DEV: [
+        req(G.gameEngine, 3), req(G.gameLang, 3), req(G.gameplay, 3),
+        req(G.gamePerf, 2), req(G.gamePortfolio, 2), req(G.gameVcs, 2), req(G.gamePlatforms, 2),
+        req(G.multiplayer, 1), req(G.gameSdks, 1), req(G.gameUI, 1)
+    ],
+    GAME_QA: [
+        req(G.gameTesting, 3), req(G.bugReporting, 3),
+        req(G.testTypes, 2), req(G.gameCert, 2), req(G.compatTesting, 2), req(G.gameKnowledge, 2),
+        req(G.gameLocalization, 1), req(G.gameAutomation, 1), req(G.gameEngine, 1), req(G.gamePlatforms, 1)
+    ],
+    GAME_DESIGNER: [
+        req(G.gameDesign, 3), req(G.gdd, 3),
+        req(G.levelDesign, 2), req(G.gameBalance, 2), req(G.gamePrototype, 2), req(G.gamePortfolio, 2),
+        req(G.gameEngine, 1), req(G.playerMetrics, 1), req(G.narrative, 1), req(G.gameSdks, 1)
+    ],
+    TECH_ARTIST: [
+        req(G.shaders, 3), req(G.gameEngine, 3),
+        req(G.vfx, 2), req(G.assetOptimization, 2), req(G.taTools, 2), req(G.dcc, 2),
+        req(G.gameRendering, 1), req(G.rigging, 1), req(G.gamePortfolio, 1)
     ],
     // ---------- Recursos Humanos ----------
     IT_RECRUITER: [

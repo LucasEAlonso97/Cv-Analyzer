@@ -74,7 +74,7 @@ test('cada puesto del selector tiene requisitos y al menos uno clave', async () 
     const { ROLE_REQUIREMENTS } = await import('../assets/js/modules/dictionary.js');
     const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const keys = [...html.matchAll(/<option value="([A-Z_]+)"/g)].map(m => m[1]);
-    assert.equal(keys.length, 39);
+    assert.equal(keys.length, 43);
     for (const key of keys) {
         const reqs = ROLE_REQUIREMENTS[key];
         assert.ok(reqs && reqs.length >= 5, `${key} sin requisitos`);
@@ -213,4 +213,16 @@ test('los puestos en tendencia se distinguen de sus vecinos', async () => {
     assert.equal(top('Solutions Engineer. Preventa técnica: demos, POCs y RFPs para clientes enterprise. Integraciones vía API REST y webhooks, SSO con SAML. AWS. Python.'), 'SOLUTIONS_ENGINEER');
     assert.equal(top('AI Consultant. Consultoría en estrategia de IA y adopción de IA generativa para clientes enterprise. Talleres, business case. Microsoft Copilot, ChatGPT Enterprise, n8n. Gestión del cambio.'), 'AI_CONSULTANT');
     assert.equal(top('Arquitecto de software. System design, patrones de diseño, DDD, CQRS. Microservicios event-driven con Kafka. Alta disponibilidad, escalabilidad. AWS. Java. PostgreSQL. ADRs.'), 'SOFTWARE_ARCHITECT');
+});
+
+test('los puestos de videojuegos se reconocen y no se cuelan en otros CVs', async () => {
+    const { rankPositions } = await import('../assets/js/modules/analyzer.js');
+    const { SAMPLE_CV } = await import('../assets/js/modules/sample.js');
+    const top = (cv) => rankPositions(cv, 1)[0].positionKey;
+    assert.equal(top('Programador de videojuegos. Unity y C#. Programación de gameplay: mecánicas de juego, IA de enemigos con NavMesh, character controller. Profiler, object pooling. Juegos publicados en Google Play e itch.io. Plastic SCM. Juegos mobile.'), 'GAME_DEV');
+    assert.equal(top('QA Tester de videojuegos. Game testing y playtesting, casos de prueba, regresión. Reporte de bugs en Jira con pasos para reproducir. Requisitos de plataforma TRC para PlayStation y Xbox. Pruebas de compatibilidad en dispositivos. Industria de videojuegos.'), 'GAME_QA');
+    assert.equal(top('Game Designer. Diseño de mecánicas y systems design, core loop. GDD y documentación de diseño. Level design con blockout. Balanceo y economía del juego. Prototipo jugable en Unity. Portfolio en itch.io.'), 'GAME_DESIGNER');
+    assert.equal(top('Technical Artist. Shaders en HLSL y Shader Graph. Unity con URP. VFX Graph y Niagara. Optimización de assets: LODs, draw calls, atlas de texturas. Editor tools y art pipeline. Blender y Houdini.'), 'TECH_ARTIST');
+    const devTop = rankPositions(SAMPLE_CV, 5).map(t => t.positionKey);
+    assert.ok(!devTop.some(k => ['GAME_DEV', 'GAME_QA', 'GAME_DESIGNER', 'TECH_ARTIST'].includes(k)), devTop.join(','));
 });
